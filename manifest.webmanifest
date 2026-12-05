@@ -1,0 +1,17 @@
+{
+  "name": "E-ijtimoiy profilaktika: interaktiv yordamçi",
+  "short_name": "E-profilaktika",
+  "description": "«E-ijtimoiy profilaktika» tizimi böyiça savol-javob yordamçisi. IIV Akademiyasining Içki işlar organlari faoliyatini uslubiy taʼminlaş markazi.",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060A15",
+  "theme_color": "#060A15",
+  "icons": [
+    { "src": "pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "pwa-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
