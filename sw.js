@@ -2,7 +2,7 @@
    Usul: avval tarmoq, keyin xotira (network-first).
    Yaʼni aloqa bölsa doim eng sönggi nusxa köriladi; aloqa yöq bölsa
    oxirgi marta oçilgan nusxa xotiradan beriladi. */
-var CACHE = "eprof-ced7eae70a5a";
+var CACHE = "eprof-6ccf543447c7";
 var FILES = ["./", "./index.html", "./manifest.webmanifest",
              "./pwa-192.png", "./pwa-512.png", "./pwa-512-mask.png"];
 var TIMEOUT = 3500;

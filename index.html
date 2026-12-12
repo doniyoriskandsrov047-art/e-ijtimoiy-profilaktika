@@ -250,6 +250,9 @@ p{margin:.5rem 0}
 .tx ul{margin:9px 0 0;padding-left:19px}
 .tx li{font-size:.89rem;margin:5px 0}
 .stamp{display:inline-block;font-size:.72rem;color:var(--navyh);background:var(--navybg);border:1px solid var(--hbline);border-radius:999px;padding:3px 12px;margin-top:8px;letter-spacing:.02em}
+.vl{margin:8px 0 0;padding-left:19px}
+.vl li{margin:7px 0;font-size:.92rem;line-height:1.5}
+.vsrc{display:inline-block;font-size:.7rem;color:var(--mut);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 7px;margin-left:4px;vertical-align:1px}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--mut)}
 footer p{margin:5px 0}
 mark{background:var(--markbg);color:var(--markink);padding:0 2px;border-radius:3px}
@@ -362,6 +365,10 @@ try{var _t=localStorage.getItem("eprof_thm");document.documentElement.setAttribu
   <div id="sjout"></div>
  </section>
  <section class="panel" id="p-kim"><div id="kimout"></div></section>
+  <section class="panel" id="p-vaz">
+   <div class="srch"><input type="search" id="qv" placeholder="Kim mas'ul? Masalan: hokim, prokuror, haftalik..." autocomplete="off"></div>
+   <div id="vazout"></div>
+  </section>
  <section class="panel" id="p-toi">
   <div class="srch"><input type="search" id="qt" placeholder="Toifani yozing: ishsiz, nizoli oila, keksa..." autocomplete="off"></div>
   <div id="toiout"></div>
@@ -1673,14 +1680,15 @@ const D = {
   {
    "g": "Huquqiy asos",
    "q": "Dastur yakunlangandan keyin nima böladi?",
-   "a": "Nizomning 27-bandiga köra qöşma yakuniy xulosa asosida tuman darajasidagi organlar yakuniy nazoratni amalga oşiradi. Qöllanmada yakunlaş tartibi bor, lekin undan keyingi yakuniy nazorat körsatilmagan.",
+   "a": "Nizomning 27-bandiga köra qöşma yakuniy xulosa asosida tuman darajasidagi organlar yakuniy nazoratni amalga oşiradi. Qöllanmada yakunlaş tartibi bor, lekin undan keyingi yakuniy nazorat körsatilmagan. Bundan taşqari, 2026-yil 5-yanvardagi PQ-1-son qaroriga köra dastur yakunlangandan söng ijtimoiy profilaktika obyektlarining turmuş tarzi bir yil davomida monitoring qilib boriladi.",
    "s": [],
    "asos": [
     "nizom:24",
-    "nizom:27"
+    "nizom:27",
+    "pq2026:4"
    ],
    "p": "22",
-   "t": "yakuniy nazorat yakunlaş keyin qoşma xulosa",
+   "t": "yakuniy nazorat yakunlaş keyin qoşma xulosa monitoring bir yil kuzatuv",
    "r": []
   },
   {
@@ -1905,6 +1913,516 @@ const D = {
     "nizom:23",
     "nizom:24"
    ]
+  },
+  {
+   "g": "Şaxslar toifasi",
+   "q": "Xotin-qizlar faoliga qaysi şaxslar biriktiriladi?",
+   "a": "Profilaktika inspektorining xulosasi asosida tizim nizoli oilalar va xotin-qizlar toifasidagi şaxslar töğrisidagi maʼlumotni xotin-qizlar faoliga yuboradi. Bular:",
+   "s": [
+    "Ajrim yoqasiga kelib qolgan va nizoli oilalar.",
+    "Yordamga muhtoj bölgan va oğir ijtimoiy ahvolga tuşib qolgan xotin-qizlar.",
+    "Muntazam tazyiq va zöravonlikka uçrab kelayotgan xotin-qizlar."
+   ],
+   "p": "11",
+   "t": "xotin-qizlar faoli nizoli oila ajrim xotin-qizlar tazyiq zöravonlik yordamga muhtoj biriktiriş tegişliligi",
+   "r": [
+    "Xotin-qizlar faoli"
+   ],
+   "asos": [
+    "nizom:7",
+    "nizom:3"
+   ]
+  },
+  {
+   "g": "Dastur",
+   "q": "Xotin-qizlar faoli öziga biriktirilgan şaxs bilan nima qilişi kerak?",
+   "a": "Ijtimoiy moslaştiriş dasturi doirasida nizoli oilalar bilan suhbat ötkazadi, zöravonlikka uçraganlarning xonadoniga boradi va inspektorga himoya orderi böyiça taklif kiritadi.",
+   "s": [
+    "Ajrim yoqasiga kelib qolgan va nizoli oilalar bilan yakka tartibda suhbat ötkazadi, nizo sabablarini aniqlaydi.",
+    "Yordamga muhtoj va oğir ijtimoiy ahvolga tuşgan xotin-qizlarni tadbirkorlik, kasanaçilik va hunarmandçilikka jalb qiladi.",
+    "Muntazam tazyiq va zöravonlikka uçrayotgan xotin-qizlarning xonadoniga boradi, turmuş tarzi va oilaviy şaroitini örganadi, zarur hollarda himoya orderi beriş böyiça profilaktika inspektoriga taklif kiritadi.",
+    "Jazoni ijro etiş muassasalaridan qaytgan xotin-qizlar bilan manzilli çora-tadbirlarni amalga oşiradi.",
+    "Nizoli oilalarga moddiy va psixologik yordam körsatişni ijtimoiy xodim bilan birgalikda taşkil etadi."
+   ],
+   "p": "18",
+   "t": "xotin-qizlar faoli suhbat nizo sabablari xonadonga boriş himoya orderi taklif tadbirkorlik kasanaçilik hunarmandçilik psixologik yordam",
+   "r": [
+    "Xotin-qizlar faoli"
+   ],
+   "asos": [
+    "nizom:17",
+    "nizom:23"
+   ]
+  },
+  {
+   "g": "Muddatlar",
+   "q": "Xotin-qizlar faoli uçun qanday muddatlar belgilangan?",
+   "a": "Subyektlar uçun belgilangan umumiy muddatlar xotin-qizlar faoliga ham tegişli.",
+   "s": [
+    "Tizim yuborgan maʼlumotni uç iş kuni içida örganib çiqadi.",
+    "Tadbirlarni amalga oşirişga qaror qilsa, yana uç iş kuni içida tizim orqali ijtimoiy moslaştiriş dasturini işlab çiqadi.",
+    "Rad etsa, kamçiliklarni körsatib, hujjatlarni profilaktika inspektoriga qaytaradi."
+   ],
+   "p": "12",
+   "t": "xotin-qizlar faoli muddat uç iş kuni dastur rad etiş",
+   "r": [
+    "Xotin-qizlar faoli"
+   ],
+   "asos": [
+    "nizom:10",
+    "nizom:11"
+   ]
+  },
+  {
+   "g": "Javobgarlik",
+   "q": "Xotin-qizlar faolining faoliyatini kim nazorat qiladi va dasturi qanday yakunlanadi?",
+   "a": "Tuman yoki şahar darajasida nazoratni Oila va xotin-qizlar qömitasining bölimlari amalga oşiradi. Xotin-qizlar faoli amalga oşirgan dastur uning özi va profilaktika inspektorining qöşma xulosasi bilan yakunlanadi.",
+   "s": [],
+   "p": "20",
+   "t": "xotin-qizlar faoli nazorat oila va xotin-qizlar qömitasi qöşma xulosa yakunlaş",
+   "r": [
+    "Xotin-qizlar faoli"
+   ],
+   "asos": [
+    "nizom:23",
+    "nizom:24"
+   ]
+  },
+  {
+   "g": "Şaxslar toifasi",
+   "q": "Yoşlar yetakçisiga qaysi şaxslar biriktiriladi?",
+   "a": "Profilaktika inspektorining xulosasi asosida tizim yoşlar toifasidagi şaxslar töğrisidagi maʼlumotni yoşlar yetakçisiga yuboradi. Bular:",
+   "s": [
+    "Işsiz yoşlar va maktab bitiruvçilari.",
+    "Davlat kömagiga muhtoj «oğir» toifadagi yoşlar.",
+    "Huquqbuzarlik sodir etişga moyilligi bölgan yoşlar."
+   ],
+   "p": "10",
+   "t": "yoşlar yetakçisi işsiz yoşlar maktab bitiruvçilari oğir toifa moyil biriktiriş tegişliligi",
+   "r": [
+    "Yoşlar yetakçisi"
+   ],
+   "asos": [
+    "nizom:7",
+    "nizom:3"
+   ]
+  },
+  {
+   "g": "Dastur",
+   "q": "Yoşlar yetakçisi öziga biriktirilgan şaxs bilan nima qilişi kerak?",
+   "a": "Ijtimoiy moslaştiriş dasturi doirasida yoşlar bandligiga kömaklaşadi va ular bilan tizimli iş olib boradi.",
+   "s": [
+    "Işsiz yoşlar va maktab bitiruvçilarining bandligiga kömaklaşadi, Yoşlar daftariga kiritilgan yoşlarning muammolarini örganadi.",
+    "Davlat kömagiga muhtoj «oğir» toifadagi yoşlarning hayotda öz örnini topişiga kömaklaşadi.",
+    "Profilaktika inspektori bilan birgalikda huquqbuzarlik sodir etişga moyil voyaga yetmaganlar bilan tizimli işlaydi.",
+    "Spirtli içimlik, giyohvandlik vositalariga qaram hamda qimorga ruju qöygan yoşlar bilan yakka tartibda suhbat ötkazadi."
+   ],
+   "p": "17",
+   "t": "yoşlar yetakçisi bandlik Yoşlar daftari oğir toifa moyil voyaga yetmagan suhbat qaramlik qimor böş vaqt",
+   "r": [
+    "Yoşlar yetakçisi"
+   ],
+   "asos": [
+    "nizom:17",
+    "nizom:23"
+   ]
+  },
+  {
+   "g": "Muddatlar",
+   "q": "Yoşlar yetakçisi uçun qanday muddatlar belgilangan?",
+   "a": "Subyektlar uçun belgilangan umumiy muddatlar yoşlar yetakçisiga ham tegişli.",
+   "s": [
+    "Tizim yuborgan maʼlumotni uç iş kuni içida örganib çiqadi.",
+    "Tadbirlarni amalga oşirişga qaror qilsa, yana uç iş kuni içida tizim orqali ijtimoiy moslaştiriş dasturini işlab çiqadi.",
+    "Rad etsa, kamçiliklarni körsatib, hujjatlarni profilaktika inspektoriga qaytaradi."
+   ],
+   "p": "12",
+   "t": "yoşlar yetakçisi muddat uç iş kuni dastur rad etiş",
+   "r": [
+    "Yoşlar yetakçisi"
+   ],
+   "asos": [
+    "nizom:10",
+    "nizom:11"
+   ]
+  },
+  {
+   "g": "Javobgarlik",
+   "q": "Yoşlar yetakçisining faoliyatini kim nazorat qiladi va dasturi qanday yakunlanadi?",
+   "a": "Tuman yoki şahar darajasida nazoratni Yoşlar işlari agentligining bölimlari amalga oşiradi. Yoşlar yetakçisi amalga oşirgan dastur uning özi va profilaktika inspektorining qöşma xulosasi bilan yakunlanadi.",
+   "s": [],
+   "p": "20",
+   "t": "yoşlar yetakçisi nazorat Yoşlar işlari agentligi qöşma xulosa yakunlaş",
+   "r": [
+    "Yoşlar yetakçisi"
+   ],
+   "asos": [
+    "nizom:23",
+    "nizom:24"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "«Ijtimoiy profilaktika haftaligi» nima?",
+   "a": "Respublika mahallalarida ijtimoiy profilaktika tadbirlari samaradorligini oşirişga qaratilgan haftalik taşkiliy, amaliy, uslubiy va boşqa çora-tadbirlar majmuasi. Uni mahalliy hokimliklar rahbarligida ötkaziş amaliyoti 2026-yil 5-yanvardagi PQ-1-son qarori bilan yölga qöyilgan. Taşkilotçilar: Qoraqalpoğiston Respublikasi Vazirlar Kengaşi, viloyat (tuman-şahar) hokimliklari, davlat organlari va idoralari, jamoatçilik tuzilmalari va mahalliy özini özi boşqariş organlari.",
+   "s": [],
+   "p": "",
+   "t": "ijtimoiy profilaktika haftaligi haftalik hafta nima tuşunça taşkilotçi hokimlik",
+   "r": [],
+   "asos": [
+    "pq2026:4",
+    "pq2026:Haftalik Nizomi, 2-band",
+    "pq2026:Haftalik Nizomi, 3-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "«Ijtimoiy profilaktika haftaligi»dan maqsad nima?",
+   "a": "Haftalikni ötkazişdan törtta asosiy maqsad közlangan.",
+   "s": [
+    "Mahallalarda ijtimoiy profilaktika samaradorligini oşirib, huquqbuzarliklarning barvaqt oldini oliş.",
+    "Ijtimoiy profilaktika obyektlarining muammolarini örganiş va ijtimoiy profilaktika tadbirlarini amalga oşiriş.",
+    "Aholining huquqiy ongi va madaniyatini yuksaltiriş, ularni soğlom turmuş tarzi va sportga tarğib qiliş.",
+    "Fuqarolarni jipslaştiriş, mahallalarda soğlom muhit yaratiş va fuqarolarda mahallaga daxldorlik hissini uyğotiş."
+   ],
+   "p": "",
+   "t": "haftalik maqsad nima uçun ötkaziladi huquqiy ong sport soğlom turmuş tarzi daxldorlik",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 4-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalikda qanday asosiy vazifalar bajariladi?",
+   "a": "Nizomda haftalikning beşta asosiy vazifasi belgilangan.",
+   "s": [
+    "Ijtimoiy profilaktika obyektlari bilan tadbirlarni amalga oşiriş uçun xulosalarni rasmiylaştiriş, ijroçilarga yönaltiriş va ijrosini taʼminlaş.",
+    "Fuqarolarning huquqiy ongi va madaniyatini oşiriş, soğlom turmuş tarziga jalb qiliş böyiça taʼsirçan tarğibot kampaniyalarini olib boriş.",
+    "Aholining ijtimoiy muammolarini aniqlaş va hal qiliş uçun viloyat (tuman, şahar) hokimlarining şaxsiy qabullarini ötkaziş.",
+    "Aholining bandligini taʼminlaş, tadbirkorlikka jalb qiliş va ijtimoiy xizmatlardan foydalaniş imkoniyatini yaratiş uçun mehnat yarmarkalari va huquqiy maslahatxonalar taşkil etiş.",
+    "Tarğibot kampaniyalariga taniqli şaxslar, xonandalar, aktyorlar, sportçilar va boşqa faollarni keng jalb qiliş."
+   ],
+   "p": "",
+   "t": "haftalik vazifa xulosa rasmiylaştiriş tarğibot şaxsiy qabul mehnat yarmarkasi huquqiy maslahatxona taniqli şaxslar",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 5-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "«Ijtimoiy profilaktika haftaligi» qaçon va qançalik tez-tez ötkaziladi?",
+   "a": "Tuman (şahar) hokimlari haftalikni bir oyda bir marta ötkaziş haqida takliflar şakllantiradi. Haftalik ötkaziladigan kunlar hafta hisobida, tumanlar va mahallalar kesimida viloyat (Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, Toşkent şahri) hokimining farmoyişida belgilanadi. Ötkaziladigan joy va aniq sana ommaviy axborot vositalari (ijtimoiy tarmoqlar) orqali aholiga eʼlon qilinadi.",
+   "s": [],
+   "p": "",
+   "t": "haftalik qaçon ötkaziladi sana oyda bir marta neça marta muddat kun farmoyiş eʼlon ijtimoiy tarmoq",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 6-band",
+    "pq2026:Haftalik Nizomi, 8-band",
+    "pq2026:Haftalik Nizomi, 10-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalik qaysi mahallalarda ötkaziladi?",
+   "a": "Hokimlarning takliflari, birinçi navbatda, quyidagi mahallalarni qamrab olişga qaratiladi. Aniq kunlar va mahallalar farmoyişda belgilanadi.",
+   "s": [
+    "Kriminogen vaziyati oğir mahallalar.",
+    "Uç yildan buyon «qizil» toifada qolayotgan mahallalar.",
+    "Beş yildan buyon «qizil» toifada qolayotgan mahallalar.",
+    "Ayollar jinoyatçiligi, spirtli içimlik va giyohvandlikka ruju qöygan şaxslar jinoyatçiligi hamda sudda nizolaşayotgan oilalar salmoği eng yuqori bölgan mahallalar."
+   ],
+   "p": "",
+   "t": "haftalik qaysi mahalla qizil toifa kriminogen oğir ayollar jinoyatçiligi tanlaş",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 6-band",
+    "pq2026:Haftalik Nizomi, 8-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalik qanday tartibda taşkil etiladi?",
+   "a": "Tartib hokimning taklifidan boşlanib, farmoyiş bilan tasdiqlanadi.",
+   "s": [
+    "Tuman (şahar) hokimi öz hududini örganib, haftalikni ötkaziş haqida taklif şakllantiradi va Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyat yoki Toşkent şahri hokimiga kiritadi. Taklifda çora-tadbirlarning aniq mexanizmi, muddati, ijroçisi va moliyaviy manbasi körsatiladi.",
+    "Barça tuman (şahar) hokimliklarining takliflariga asosan viloyat (Qoraqalpoğiston, Toşkent şahri) hokimi farmoyiş qabul qiladi.",
+    "Farmoyişda haftalik ötkaziladigan kunlar hafta hisobida, tumanlar va mahallalar kesimida belgilanadi.",
+    "Farmoyiş ijrosiga şaxsan tuman (şahar) hokimlari masʼul etiladi; hokimliklarda taşkiliy qömita va idoralararo işçi guruh tuziladi.",
+    "Joy va aniq sana ommaviy axborot vositalari (ijtimoiy tarmoqlar) orqali aholiga eʼlon qilinadi."
+   ],
+   "p": "",
+   "t": "haftalik tartib qanday taşkil etiladi taklif farmoyiş taşkiliy qömita işçi guruh hokim masʼul bosqiç",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 6-band",
+    "pq2026:Haftalik Nizomi, 7-band",
+    "pq2026:Haftalik Nizomi, 8-band",
+    "pq2026:Haftalik Nizomi, 9-band",
+    "pq2026:Haftalik Nizomi, 10-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalikka qaysi idora va taşkilotlar jalb qilinadi?",
+   "a": "Qoraqalpoğiston Respublikasi, viloyat va tuman (şahar) darajasidagi adliya idoralari, soğliqni saqlaş bölimlari, «Inson» ijtimoiy xizmatlar markazlari, içki işlar bölimlari, prokuratura organlari, maktabgaça va maktab taʼlimi bölimlari, iqtisodiyot va moliya bölimlari, Yoşlar işlari agentligining hududiy bölinmalari, oila va xotin-qizlar bilan işlaş bölinmalari hamda banklarning masʼullari. Zarurat bölsa, boşqa davlat va nodavlat taşkilotlarning masʼullari ham jalb etilişi mumkin.",
+   "s": [],
+   "p": "",
+   "t": "haftalik jalb qilinadigan idora taşkilot adliya soğliqni saqlaş Inson markazi prokuratura bank yoşlar agentligi kimlar iştirok",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 12-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalik davomida qanday tadbirlar ötkaziladi?",
+   "a": "Nizomning 13-bandida haftalik doirasida ötkaziladigan tadbirlar sanab ötilgan. Zarurat va aholi murojaatidan kelib çiqib, boşqa tadbirlar ham ötkazilişi mumkin.",
+   "s": [
+    "Ijtimoiy profilaktika obyektlari hisoblangan va şu toifaga tuşiş ehtimoli bölgan şaxslar taklif qilinadi, ularning muammolarini örganiş va hal etişga alohida eʼtibor qaratiladi.",
+    "Murojaatning tegişliligiga qarab huquqiy maslahat beriladi; masalani joyida hal etişga ustuvorlik beriladi.",
+    "Mablağ bilan boğliq masalalar böyiça tegişli taşkilotlar va banklar jalb qilinadi.",
+    "Işsizlarni işga joylaştiriş uçun hududdagi tadbirkorlik subyektlari jalb qilinadi.",
+    "Işsizlarga biznes loyihalar taklif qilinadi va boşlanğiç sarf-xarajatlar böyiça tegişli kömak körsatiladi.",
+    "Qoraqalpoğiston Respublikasi, viloyat va Toşkent şahri darajasidagi rahbarlarning şaxsiy qabuli har bir tuman (şahar)da taşkil etiladi.",
+    "Mehnat, bank va ijtimoiy xizmatlar yarmarkalari ötkaziladi (hokimlarning şaxsiy qabul kunlarida).",
+    "Soğlom turmuş tarziga tarğib qiliş va madaniy hordiq çiqarişga qaratilgan tarğibot kampaniyalari ötkaziladi.",
+    "«Mahalla yettiligi» ijtimoiy profilaktika obyektlarini aniqlaydi, ularga tadbirlar ötkaziş uçun xulosalar şakllantiradi va ijroga yönaltiradi.",
+    "Tadbir kunlik tahlil qilinadi; qabul qilingan fuqarolar, örganilgan muammolar va ularning qançasi joyida hal etilgani böyiça sohalar kesimida umumlaştirilgan hisobot yuritiladi.",
+    "Haftalik yakunida hisobotlar umumlaştiriladi va natijalar ommaviy axborot vositalari (ijtimoiy tarmoqlar)da yoritiladi."
+   ],
+   "p": "",
+   "t": "haftalik tadbirlar nima qilinadi dastur mazmun yarmarka şaxsiy qabul huquqiy maslahat işsiz biznes loyiha tarğibot hisobot",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 13-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalikda hokimlarning şaxsiy qabuli va yarmarkalar qanday ötkaziladi?",
+   "a": "Aholining ijtimoiy muammolarini aniqlaş va hal qiliş uçun viloyat (tuman, şahar) hokimlarining şaxsiy qabullari ötkaziladi. Qoraqalpoğiston Respublikasi, viloyat va Toşkent şahri darajasidagi rahbarlarning şaxsiy qabuli har bir tuman (şahar)da taşkil etiladi. Mehnat, bank va ijtimoiy xizmatlar yarmarkalari hokimlarning şaxsiy qabul kunlarida ötkaziladi; mehnat yarmarkalari va huquqiy maslahatxonalar aholining bandligini taʼminlaş, tadbirkorlikka jalb qiliş va ijtimoiy xizmatlardan foydalaniş imkonini yaratadi.",
+   "s": [],
+   "p": "",
+   "t": "haftalik hokim şaxsiy qabul yarmarka mehnat yarmarkasi bank ijtimoiy xizmatlar huquqiy maslahatxona",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 5-band",
+    "pq2026:Haftalik Nizomi, 13-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Işsiz fuqaro haftalikda qanday yordam olişi mumkin?",
+   "a": "Haftalikda işsizlarning bandligiga alohida eʼtibor beriladi.",
+   "s": [
+    "Hududdagi tadbirkorlik subyektlari işsizlarni işga joylaştiriş uçun jalb qilinadi.",
+    "Işsizlarga tadbirkorlik faoliyati bilan şuğullaniş böyiça biznes loyihalar taklif qilinadi va boşlanğiç sarf-xarajatlar yuzasidan tegişli kömak körsatiladi.",
+    "Mablağ bilan boğliq masalalar böyiça banklar va tegişli taşkilotlar jalb qilinadi.",
+    "Mehnat yarmarkalari ötkaziladi, huquqiy maslahatxonalar taşkil etiladi."
+   ],
+   "p": "",
+   "t": "haftalik işsiz işga joylaştiriş bandlik biznes loyiha tadbirkorlik yarmarka bank mablağ yordam",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 5-band",
+    "pq2026:Haftalik Nizomi, 13-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "«Mahalla yettiligi» haftalikda nima qiladi?",
+   "a": "Haftalik davomida «mahalla yettiligi» ijtimoiy profilaktika obyektlarini aniqlaydi, ularga ijtimoiy profilaktika tadbirlarini ötkaziş uçun xulosalar şakllantiradi va ijroga yönaltiradi. Haftalik yakunini sarhisob qilib, adliya, sud va boşqa huquqni muhofaza qiluvçi organlar «mahalla yettiligi» uçun ijtimoiy profilaktika böyiça qisqa muddatli seminar-treninglar ötkazadi.",
+   "s": [],
+   "p": "",
+   "t": "haftalik mahalla yettiligi obyekt aniqlaş xulosa ijroga yönaltiriş seminar trening adliya sud",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 13-band",
+    "pq2026:Haftalik Nizomi, 15-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalik natijalari qanday hisobga olinadi va yoritiladi?",
+   "a": "Natijalar kunlik va haftalik yakunda hisobga olinadi, söng kengaşlarga va jamoatçilikka taqdim etiladi.",
+   "s": [
+    "Tadbir har kuni tahlil qilinadi; qabul qilingan fuqarolar, örganilgan muammolar va ularning qançasi joyida hal etilgani böyiça sohalar kesimida umumlaştirilgan hisobot şakli yuritiladi.",
+    "Haftalik yakunida barça hisobotlar umumlaştiriladi va erişilgan natijalar ommaviy axborot vositalari (ijtimoiy tarmoqlar)da yoritiladi.",
+    "Tuman (şahar) hokimlari yakun, natijalar va tahlil böyiça Qoraqalpoğiston Respublikasi Jöqorği Kengesi, xalq deputatlari viloyatlar va Toşkent şahri kengaşlariga muhokama uçun axborot taqdim etadi.",
+    "Hokimliklarning jamoatçilik bilan işlaşga masʼul xizmatlari haftalik doirasidagi işlarni ommaviy axborot vositalarida keng yoritib boradi."
+   ],
+   "p": "",
+   "t": "haftalik natija hisobot yakun tahlil yoritiş kengaş axborot ijtimoiy tarmoq hisobot şakli",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 13-band",
+    "pq2026:Haftalik Nizomi, 16-band",
+    "pq2026:Haftalik Nizomi, 18-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalikni sust taşkil etgan mansabdorga nima böladi?",
+   "a": "Tuman (şahar) hokimlari haftalikni taşkillaştirişda va vazifani bajarişda sustkaşlikka yöl qöygan mansabdor şaxslarga nisbatan tegişli taʼsir çoralarini qöllaş böyiça, sidqidildan yondaşgan va aholini keng qamrab olgan taşkilotçilarni esa rağbatlantiriş böyiça tegişli taşkilotlarga taklif kiritadi. Nizom talablari buzilişida aybdor şaxslar qonunçilik hujjatlariga muvofiq javobgar böladi.",
+   "s": [],
+   "p": "",
+   "t": "haftalik javobgarlik sustkaşlik mansabdor taʼsir çoralari rağbat jazo buzilsa",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 17-band",
+    "pq2026:Haftalik Nizomi, 19-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalik doirasida tarğibot kampaniyasini bir neça mahallani birlaştirib ötkaziş mumkinmi?",
+   "a": "Ha. Aholi soni va joylaşuvidan kelib çiqib, huquqiy ong va madaniyatni oşiriş, soğlom turmuş tarziga tarğib qiliş va madaniy hordiq çiqarişga qaratilgan tarğibot kampaniyalari beştagaça mahallani birlaştirib ötkazilişi mumkin. Tadbir tuman (şahar) hokimi tasdiqlagan grafik asosida ötkaziladi; qulay joy tanlanadi va tadbirni yuqori saviyada taşkil etiş uçun homiylar jalb etilişi mumkin.",
+   "s": [],
+   "p": "",
+   "t": "haftalik tarğibot kampaniya beşta mahalla birlaştiriş grafik homiy joy",
+   "r": [],
+   "asos": [
+    "pq2026:Haftalik Nizomi, 14-band"
+   ]
+  },
+  {
+   "g": "Ijtimoiy profilaktika haftaligi",
+   "q": "Haftalik qaysi hujjat asosida ötkaziladi?",
+   "a": "Respublika mahallalarida «Ijtimoiy profilaktika haftaligi»ni ötkaziş tartibi töğrisidagi Nizom asosida; u Prezidentning 2026-yil 5-yanvardagi PQ-1-son qaroriga ilova qilingan. Haftalik, şuningdek, «Obod va xavfsiz mahalla» tamoyili asosida mahallalarda ijtimoiy profilaktika tadbirlarini amalga oşiriş tartibi töğrisidagi nizomga muvofiq ötkaziladi. Bu tartib qöllanmada bayon etilgan, ammo haftalik haqida qöllanmada maʼlumot yöq.",
+   "s": [],
+   "p": "",
+   "t": "haftalik asos hujjat nizom qaror PQ-1 2026 ilova huquqiy asos",
+   "r": [],
+   "asos": [
+    "pq2026:4",
+    "pq2026:Haftalik Nizomi, 1-band",
+    "pq2026:Haftalik Nizomi, 11-band",
+    "nizom"
+   ]
+  },
+  {
+   "g": "Xavfsiz mahalla: masʼul rahbarlar",
+   "q": "Mahallalar masʼul rahbarlarga qanday biriktiriladi?",
+   "a": "2026-yilda hududlar masʼul rahbarlar va muassasalarga nomma-nom quyidagi tartibda biriktiriladi.",
+   "s": [
+    "Kriminogen vaziyati oğir mahallalar — tuman (şahar) hokimlari, prokurorlari hamda içki işlar organlari boşliqlari va ularning örinbosarlariga.",
+    "Beş yildan buyon «qizil» toifada bölayotgan mahallalar — Milliy gvardiyaning hududiy boşqarmalari boşliqlari, viloyat darajasidagi içki işlar organlari rahbarlarining va hokimlarning örinbosarlariga.",
+    "Uç yildan buyon «qizil» toifada qolayotgan mahallalar — huquq-tartibot idoralarining taʼlim va ilmiy taşkilotlariga.",
+    "Kriminogen vaziyati eng oğir tuman va şaharlar — viloyat prokurorlarining va içki işlar organlari rahbarlarining birinçi örinbosarlariga.",
+    "Ayollar jinoyatçiligi, spirtli içimlik va giyohvandlikka ruju qöygan şaxslar jinoyatçiligi hamda nizoli oilalar salmoği eng yuqori bölgan mahallalar — tegişinça viloyat oila va xotin-qizlar, soğliqni saqlaş hamda adliya boşqarmalari boşliqlariga."
+   ],
+   "p": "",
+   "t": "mahalla biriktiriş nomma-nom masʼul rahbar kimga biriktiriladi kriminogen qizil toifa hokim prokuror taʼlim muassasasi",
+   "r": [],
+   "asos": [
+    "pq2026:3",
+    "pq2026:4"
+   ]
+  },
+  {
+   "g": "Xavfsiz mahalla: masʼul rahbarlar",
+   "q": "Hokim mahallalarda har oy nima qilişi şart?",
+   "a": "Qarorlar hokimlarga oylik majburiyatlar yuklaydi (batafsil «Masʼul rahbarlar» bölimida).",
+   "s": [
+    "Qoraqalpoğiston Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimlari hamda tuman (şahar) hokimlari har oyda bevosita özlari kamida ikkita kriminogen vaziyati oğir va murakkab mahallaga borib, yoşlar, ayollar va işsizlarga nisbatan ijtimoiy profilaktika tadbirlari holatini tanqidiy örganadi va manzilli çoralar köradi.",
+    "Qoraqalpoğiston Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimlari har oy yakunida mahallalardagi ijtimoiy-maişiy jinoyatlarning sabablarini tanqidiy muhokama qiladi va harakatsizlikka yöl qöygan taşkilotlar rahbarlariga nisbatan çoralar köradi.",
+    "Qoraqalpoğiston Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimlari har bir kriminogen vaziyati murakkab mahalla uçun oylik «yöl xaritalari»ning işlab çiqilişi va ijrosini taʼminlaydi.",
+    "Hokimliklar har oyda har bir tumanning kriminogen vaziyati murakkab va oğir mahallalarida kamida ikkitadan «namunali xavfsiz köça» va «namunali xavfsiz uy» taşkil etiş çoralarini köradi."
+   ],
+   "p": "",
+   "t": "hokim har oy nima qilişi kerak majburiyat mahalla boriş yöl xaritasi namunali xavfsiz köça tanqidiy muhokama vazifa",
+   "r": [],
+   "asos": [
+    "pq2026:4",
+    "pq253:3",
+    "pq253:Ilova 6-band «j»"
+   ]
+  },
+  {
+   "g": "Xavfsiz mahalla: masʼul rahbarlar",
+   "q": "«Namunali xavfsiz köça» va «namunali xavfsiz uy» nima?",
+   "a": "Kriminogen vaziyati murakkab va oğir mahallalarda jamoat joylari, köçalar va köp qavatli uylarning kiriş yölaklarida nazorat tizimini joriy etib, xavfsiz muhit yaratişga qaratilgan loyiha. Zamonaviy raqamli texnologiyalar va texnik vositalar profilaktikaga keng joriy etiladi. Har bir tumanning bunday mahallalarida hududiy «yöl xaritalari» ijrosi doirasida har oyda kamida ikkitadan «namunali xavfsiz köça» va «namunali xavfsiz uy» taşkil etiladi. Ularni taşkil qilişga biriktirilgan masʼullar, mahalla raisi, tuman (şahar) va viloyat hokimlari şaxsan javob beradi.",
+   "s": [],
+   "p": "",
+   "t": "namunali xavfsiz köça namunali xavfsiz uy nima loyiha CPTED kamera domofon taşviş tugmasi masʼul",
+   "r": [],
+   "asos": [
+    "pq253:Talablar, 1-band",
+    "pq253:Talablar, 2-band",
+    "pq253:Talablar, 3-band",
+    "pq253:Talablar, 10-band",
+    "pq253:Ilova 6-band «j»"
+   ]
+  },
+  {
+   "g": "Xavfsiz mahalla: masʼul rahbarlar",
+   "q": "«Namunali xavfsiz köça» va «namunali xavfsiz uy»ga qanday talablar qöyiladi?",
+   "a": "Talablar tört guruhga bölingan. Ular minimal hisoblanadi, qöşimça tadbirlarni ham ötkaziş mumkin. Taşkil etilganlarning talab darajasida ekanini Boş prokuratura va Içki işlar vazirligining qöşma işçi guruhlari baholab boradi.",
+   "s": [
+    "Infratuzilma: köçaning aholi yaşaydigan va harakatlanadigan qismi tungi vaqtda töliq yoritiladi; qoronğu va aholi kam yuradigan hududlar qisman yoritiladi; noqonuniy (yoyma) savdo rastalari tartibga solinadi; qarovsiz yertola, çordoq va çiqindixonalar bölmaydi.",
+    "Texnik vositalar: jinoyat ehtimoli yuqori joylar va köp qavatli uylar hovlisi kuzatuv kameralari bilan qamrab olinadi, «taşviş» tugmalari örnatiladi; kameralar profilaktika inspektorining xizmat planşetiga integratsiya qilinadi; köçaning kiriş-çiqiş joylariga yuzni tanib oluvçi kameralar, köp qavatli uylarga domofonlar örnatiladi; «hudud kamera nazoratida» stikerlari qöyiladi.",
+    "Kuç-vositalar: tezkor javob tizimi (ayniqsa tunda) belgilanadi, köçaboşi va uyboşi tayinlanadi, jamoatçilik va köngillilar guruhi bilan hamkorlik yölga qöyiladi, patrul yönalişlari belgilanadi, profilaktika (katta) inspektori lavozimi töliq jamlanadi.",
+    "Ijtimoiy-iqtisodiy çoralar: köça va köp kvartirali uylarda yaşovçilar bilan jinoyatdan jabrlaniş xavfi böyiça profilaktik iş olib boriladi (bukletlar, flayerlar), ijtimoiy profilaktika obyektlarining muammolari öz vaqtida hal qilinadi, alohida toifadagi şaxslar bilan tizimli işlanadi."
+   ],
+   "p": "",
+   "t": "namunali xavfsiz köça uy talablar infratuzilma yoritiş kamera domofon taşviş tugmasi köçaboşi uyboşi stiker baholaş",
+   "r": [],
+   "asos": [
+    "pq253:Talablar, 4-band",
+    "pq253:Talablar, 5-band",
+    "pq253:Talablar, 6-band",
+    "pq253:Talablar, 7-band",
+    "pq253:Talablar, 11-band"
+   ]
+  },
+  {
+   "g": "Xavfsiz mahalla: masʼul rahbarlar",
+   "q": "Kriminogen vaziyati murakkab mahallalar uçun Konsepsiya nima?",
+   "a": "Bu oxirgi beş yil davomida kriminogen vaziyati böyiça «qizil» toifada turgan (murakkab) mahallalarda huquqbuzarliklarning oldini oliş, jamoat xavfsizligini taʼminlaş va xavfsiz muhit yaratiş böyiça davlat organlari faoliyatining ustuvor yönalişlari va alohida mexanizmlarini belgilaydigan hujjat. U PQ-253 bilan PQ-1 (2025) qaroriga 5-ilova sifatida kiritilgan. Asosiy tamoyillari: manzilli profilaktik tadbirlarning ustuvorligi, qonuniylik, «xonadonbay» va «fuqarobay» maqsadli işlaş hamda ilmiy-amaliy yondaşuvlar. Ustuvor yönalişlar:",
+   "s": [
+    "Mahallalarda huquq-tartibot idoralari kuç va vositalarini taqsimlaş va boşqarişning yangi tizimini joriy etiş.",
+    "Ijtimoiy profilaktika tizimi taʼsirçanligini oşiriş böyiça manzilli tadbirlarni uyğunlikda amalga oşiriş.",
+    "Alohida toifadagi şaxslar (voyaga yetmaganlar, yoşlar, ayollar, işsizlar, muqaddam sudlanganlar, probatsiya hisobida turganlar va boşqalar) bilan manzilli va taʼsirçan işlaş.",
+    "Jismoniy va yuridik şaxslar mol-mulkini qöriqlaş qamrovini izçil oşiriş.",
+    "Innovatsion va raqamli texnologiyalarni, CPTED konsepsiyasini joriy qilib, «namunali xavfsiz köça» va «namunali xavfsiz uy» loyihalarini taşkil etiş.",
+    "Aholining huquqiy ongini oşiriş, sport va soğlom turmuş tarzini tarğib qiliş, huquqbuzarlikka murosasizlik muhitini yaratiş.",
+    "Jinoyatçilik va huquqbuzarliklarning asl omillarini taʼlim muassasalari tomonidan ilmiy yondaşuv asosida tizimli örganiş."
+   ],
+   "p": "",
+   "t": "konsepsiya manzilli çoralar qizil toifa murakkab mahalla beş yil tamoyil xonadonbay fuqarobay ustuvor yönaliş",
+   "r": [],
+   "asos": [
+    "pq253:Konsepsiya, 1-band",
+    "pq253:Konsepsiya, 3-band",
+    "pq253:Konsepsiya, 7-band"
+   ]
+  },
+  {
+   "g": "Tizim oynalari",
+   "q": "«E-nizoli oila» moduli nima?",
+   "a": "2026-yil 5-yanvardagi PQ-1-son qarori Içki işlar vazirligiga «E-ijtimoiy profilaktika» axborot tizimining «E-nizoli oila» modulini 2026-yil 1-mayga qadar joriy etişni va uni sudlar örtasida töğridan-töğri integratsiya qilişni topşirgan. Modul nizoli oilalar haqidagi maʼlumotlarni töplaş, tahlil qiliş va monitoring qiliş imkonini beradi. Qöllanmadagi «Nizoli oilalar» oynasi şu modul bilan bir ekani qöllanmada körsatilmagan; modulning işga tuşgani bu yerda tekşirilmagan.",
+   "s": [],
+   "p": "",
+   "t": "E-nizoli oila modul e nizoli oila elektron nizoli oilalar sudlar integratsiya monitoring tizim",
+   "r": [],
+   "asos": [
+    "pq2026:9"
+   ]
+  },
+  {
+   "g": "Xavfsiz mahalla: masʼul rahbarlar",
+   "q": "«Mening inspektorim» ilovasi nima?",
+   "a": "2026-yil 5-yanvardagi PQ-1-son qaroriga köra Içki işlar vazirligi 2026-yil 1-noyabrga qadar fuqarolarga mahalla profilaktika inspektorlari bilan onlayn muloqot qiliş, foto, audio, video va taşviş xabarlarini yuboriş hamda ularning faoliyatiga baho beriş imkonini beruvçi «Mening inspektorim» mobil ilovasini işlab çiqişi va ommalaştiriş çoralarini körişi lozim. Ilovaning işga tuşgani bu yerda tekşirilmagan.",
+   "s": [],
+   "p": "",
+   "t": "Mening inspektorim mobil ilova profilaktika inspektori onlayn muloqot baho taşviş xabar",
+   "r": [],
+   "asos": [
+    "pq2026:9"
+   ]
   }
  ],
  "baza": {
@@ -1941,15 +2459,95 @@ const D = {
    "bandlar": {}
   },
   {
+   "id": "pq253",
+   "daraja": "Prezident qarori",
+   "nom": "Özbekiston Respublikasi Prezidentining ayrim qarorlariga mahallalarda jinoyatçilikning barvaqt oldini oliş tizimi natijadorligini yanada oşirişga qaratilgan özgartiriş va qöşimçalar kiritiş töğrisida",
+   "raqam": "PQ-253-son",
+   "sana": "18.08.2025",
+   "holat": "kuçda",
+   "izoh": "PQ-1 (03.01.2025) qaroriga 5-ilova (kriminogen vaziyati murakkab mahallalarda jinoyatlarning oldini oliş böyiça manzilli çoralar Konsepsiyasi) va 8-ilova («namunali xavfsiz köça» va «namunali xavfsiz uy» namunaviy talablari)ni qöşadi, masʼul rahbarlarning şaxsiy javobgarligini belgilaydi. Yordamçida faqat mahalla xavfsizligiga oid qismlar keltirilgan: qarorning 1, 3, 4, 5-bandlari, Konsepsiya va Talablar matni. IIV Akademiyasi qabul kvotalari, xizmat ötaş tartibi va boşqa qarorlarga kiritilgan özgartirişlar matni kiritilmagan. Holati taqdim etilgan nusxa böyiça körsatilgan; joriy tahririni lex.uz da tekşirib turiş tavsiya etiladi.",
+   "havola": "https://lex.uz/uz/docs/-7690026",
+   "bandlar": {
+    "1": "Quyidagilar uşbu qarorni qabul qilişdan közlangan asosiy maqsadlar etib belgilansin: (a) oxirgi beş yil davomida kriminogen vaziyati murakkab bölgan «qizil» toifaga kiritilgan mahallalarda joriy yil yakuniga qadar alohida taşkiliy-profilaktik tadbirlarni ötkaziş orqali xavfsiz muhitni yaratiş; (b) kriminogen vaziyati murakkab mahallalarni sunʼiy intellektda işlovçi maxsus dasturiy taʼminotga integratsiya qilingan zamonaviy kuzatuv kameralari bilan töliq qamrab oliş; (v) joriy yil yakuniga qadar jismoniy şaxslar mol-mulkini texnik qöriqlaş qamrovini 30 foizga, yuridik şaxslar mol-mulkini qöriqlaş qamrovini esa 60 foizga yetkaziş; (g) kriminogen vaziyati murakkab mahallalarda manzilli tadbirlarning natijadorligini taʼminlaşda mahalliy hokimliklar, davlat organlari va taşkilotlar, taʼlim va ilmiy muassasalar rahbarlarining şaxsiy masʼuliyatini oşiriş.",
+    "3": "Kriminogen vaziyati murakkab mahallalarda jinoyatlarning oldini olişga qaratilgan konsepsiyani tölaqonli joriy etiş böyiça quyidagilarga şaxsiy javobgarlik yuklansin hamda ular joylarda işlarni samarali yölga qöyiş zarurligi yuzasidan qatʼiy ogohlantirilsin: (a) Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimlari har bir kriminogen vaziyati murakkab mahalla kesimida oylik «yöl xaritalari» manzilli işlab çiqilişiga, ijrosi taʼminlanişiga hamda mahallalarda «namunaviy xavfsiz köça» va «namunaviy xavfsiz uy» loyihalari amalga oşirilişiga; (b) Boş prokuratura (B. Valiyev), Içki işlar vazirligi (A. Raxmatullayev, B. Abdullayev), viloyat va tumanlar darajasidagi barça masʼul rahbarlar kriminogen vaziyati murakkab mahallalarda samarali ijtimoiy profilaktika tizimi yölga qöyilişiga va belgilangan manzilli çora-tadbirlar tölaqonli bajarilişiga; (v) Özbekiston Respublikasi Kriminologiya tadqiqot instituti, Içki işlar vazirligi Akademiyasi, Huquqni muhofaza qiliş akademiyasi, Toşkent davlat yuridik universiteti va Jamoat xavfsizligi universitetining birinçi rahbarlari «ilmiy xulosa — tavsiya — natija» tamoyili asosida biriktirilgan kriminogen vaziyati murakkab mahallalarda xavfsiz hudud yaratilişiga.",
+    "4": "Mazkur qarorning ijrosini samarali taşkil qilişga masʼul va şaxsiy javobgar etib Boş prokuror N. Yöldoşev hamda içki işlar vaziri A. Taşpulatov belgilansin.",
+    "5": "Qaror ijrosini nazorat qiliş Özbekiston Respublikasining Boş vaziri A.N. Aripov va Özbekiston Respublikasi Prezidenti Administratsiyasi departamenti boşliği D.B. Kadirov zimmasiga yuklansin.",
+    "Ilova 6-band «j»": "8-band quyidagi tahrirda bayon etilsin: «8. Qoraqalpoğiston Respublikasi Vazirlar Kengaşi, viloyatlar va Toşkent şahri hokimliklari har oyda hududiy «yöl xaritalari»da belgilangan vazifalar ijrosi yuzasidan har bir tuman (şahar)ning kriminogen vaziyati murakkab va oğir mahallalarida 8-ilovaga muvofiq namunaviy talablar asosida kamida ikkitadan «namunali xavfsiz köça» va «namunali xavfsiz uy» taşkil etiş çoralarini körsin»;",
+    "Konsepsiya, 1-band": "Kriminogen vaziyati murakkab mahallalarda jinoyatlarning oldini oliş böyiça manzilli çoralar konsepsiyasi (keyingi örinlarda — Konsepsiya) oxirgi beş yil davomida kriminogen vaziyati böyiça «qizil» toifada turgan mahallalarda (keyingi örinlarda — mahallalar), yaʼni murakkab mahallalarda huquqbuzarliklarning oldini oliş, jamoat xavfsizligini taʼminlaş va xavfsiz muhitni yaratiş sohasidagi davlat masʼul organlari faoliyatining ustuvor yönalişlarini va bu borada amalga oşiriladigan işlar böyiça alohida mexanizmlarni belgilaydi.",
+    "Konsepsiya, 2-band": "Mahallalarda alohida taşkiliy-profilaktik tadbirlar hamda manzilli çoralar bilan ilmiy-amaliy yondaşuvlarni uyğunlaştirgan holda kriminogen vaziyatni barqarorlaştiriş va pirovardida xavfsiz muhitni yaratiş Konsepsiyaning asosiy maqsadi hisoblanadi.",
+    "Konsepsiya, 3-band": "Mahallalarda xavfsiz muhitni yaratiş manzilli profilaktik tadbirlarning ustuvorligi, qonuniylik, «xonadonbay» va «fuqarobay» maqsadli işlaş hamda ilmiy-amaliy yondaşuvlar joriy etilişi kabi asosiy tamoyillarga tayangan holda amalga oşiriladi.",
+    "Konsepsiya, 4-band": "Boş prokurorning va içki işlar vazirining birinçi örinbosarlari, hududiy içki işlar organlari boşliqlari va prokurorlari, Özbekiston Respublikasi Kriminologiya tadqiqot instituti, Içki işlar vazirligi Akademiyasi, Huquqni muhofaza qiliş akademiyasi, Toşkent davlat yuridik universiteti va Jamoat xavfsizligi universiteti (keyingi örinlarda — taʼlim taşkilotlari) rahbarlari, şuningdek, Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi hamda viloyat va tuman (şahar) hokimlari Konsepsiya ijrosi uçun şaxsan masʼul hisoblanadi.",
+    "Konsepsiya, 5-band": "Konsepsiya doirasida belgilangan manzilli tadbirlar masʼul davlat organlari tomonidan jamoat birlaşmalari, fuqarolar hamda ommaviy axborot vositalari bilan hamkorlikda amalga oşiriladi.",
+    "Konsepsiya, 6-band": "Mahallalardagi kriminogen vaziyatga salbiy taʼsir körsatib kelayotgan asosiy omillar quyidagilar hisoblanadi: • «mahalla yettiligi»ning ijtimoiy profilaktika obyektlari va alohida toifadagi şaxslar (huquqbuzarliklardan jabrlaniş ehtimoli bor şaxslar, içki işlar organlari hisobida turuvçi şaxslar) bilan olib borayotgan profilaktik tadbirlari natijadorligining pastligi; • «mahalla yettiligi» vakillarining ijtimoiy profilaktikaga oid vazifalarni bajariş uçun bilimi, tajribasi va mahorati yetarli emasligi, profilaktika inspektorlarining xizmat yuklamasining yuqoriligi; • «mahalla yettiligi» faoliyatini taşkil qiliş, boşqariş va muvofiqlaştirişdagi tizimli muammolar, kadrlar salohiyatining pastligi va kadrlar qönimsizligi; • mahallada işsizlik va kambağallik darajasi yuqoriligi, bu borada tizimli işlar talab darajasida taşkil etilmaganligi; • mahalladagi jismoniy va yuridik şaxslarning mol-mulki qöriqlovi darajasining pastligi; • mahallalar hududidagi davlat va nodavlat idora va taşkilotlar, savdo va bozor majmualari atrofida, şuningdek, jamoat joylari va aholi gavjum joylarda huquq-tartibot tizimining kuç va vositalarining yetarli emasligi; • mahallalarda atrof-muhitni loyihalaştiriş orqali jinoyatlarning oldini oliş böyiça ilğor xorijiy tajribalar tatbiq etilmaganligi, «namunaviy xavfsiz köça» va «namunaviy xavfsiz yölak»lar turli yondaşuvlar asosida taşkil etilayotganligi; • yirik şahar markazlaridagi içki migratsiya jarayonlari töliq nazoratga olinmaganligi hamda tuman (şahar) markazlaridagi bozor atrofidagi noqonuniy savdo rastalari va avtoturargohlarni tartibga soliş çoralari körilmayotganligi; • mahallalarda jinoyatçilikni jilovlaş va uning barvaqt oldini oliş çora-tadbirlari ilmiy-amaliy yondaşuv asosida yetarli darajada taşkil etilmagani; • aholining huquqiy ongi va madaniyatini oşiriş, maʼnaviy-axloqiy fazilatlarini yuksaltiriş va tarbiyalaşga qaratilgan tarğibot-taşviqot tadbirlarining taʼsirçan emasligi.",
+    "Konsepsiya, 7-band": "Mahallalarda jinoyatçilikni jilovlaş va xavfsiz muhitni yaratiş borasidagi faoliyatning ustuvor yönalişlari quyidagilardan iborat: • mahallalarda huquq-tartibot idoralari tomonidan kuç va vositalarni taqsimlaş, boşqariş (muvofiqlaştiriş)ning yangi tizimini joriy etiş; • mahallalarda ijtimoiy profilaktika tizimi taʼsirçanligi va natijadorligini oşiriş borasida manzilli tadbirlarni uyğunlikda amalga oşiriş; • alohida toifadagi şaxslar (voyaga yetmaganlar, yoşlar, ayollar, işsizlar, muqaddam sudlanganlar, probatsiya hisobida turganlar va boşqalar) bilan manzilli, taʼsirçan işlarni tizimli taşkil qiliş; • mahallalarda jismoniy va yuridik şaxslar mol-mulkini qöriqlaş qamrovini izçil oşirib boriş; • innovatsion va raqamli texnologiyalarni keng joriy qiliş, CPTED (Crime Prevention Through Environmental Design — atrof-muhitni loyihalaş orqali jinoyatlarning oldini oliş) konsepsiyasi asosida mahallalarda «namunali xavfsiz köça» va «namunali xavfsiz uy» loyihalarini taşkil etiş; • mahallalarda aholining huquqiy ongini oşiriş, sport va soğlom turmuş tarzini tarğib qiliş, huquqbuzarliklarga murosasizlik muhitini yaratişda ijtimoiy hamkorlikni rivojlantiriş; • mahalladagi jinoyatçilik va huquqbuzarliklarning asl omillarini tizimli ravişda ilmiy yondaşgan holda taʼlim muassasalari tomonidan örganib boriş.",
+    "Konsepsiya, 8-band (a)": "mahallalarda huquq-tartibot idoralari tomonidan kuç va vositalarni taqsimlaş, boşqariş (muvofiqlaştiriş)ning yangi tizimini joriy etiş. Bunda: • Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimlari hududiy içki işlar organlari boşliqlari va prokurorlari hamda biriktirilgan taʼlim muassasasi rahbari bilan birgalikda Konsepsiyaga asosan har bir mahalla kesimida alohida oylik «yöl xaritalari»ni (tuman va mahalla kesimida) tasdiqlab, ijroga qaratişni taʼminlaydi; • mahallalarga viloyat darajasidagi prokurorning va içki işlar organi boşliğining örinbosarlari hamda tegişinça tarmoq va sohaviy xizmat rahbarlari nomma-nom biriktirilib, haftada uç kun ularning işi bevosita uşbu mahallalarda taşkil etiladi, samaradorlik indikatori yuritiladi va har oyda faoliyatni baholab boriş yölga qöyiladi; • tuman (şahar) içki işlar organi boşliği va prokurorning xizmat xonasi 2025-yil yakuniga qadar bevosita mahallada taşkil etilib, kundalik işining boşlanişi va yakuni aynan öşa yerda amalga oşiriladi; • viloyat hokimliklari mahallalarda huquqbuzarlik sodir etiş ehtimoli yuqori bölgan şaxslarning ijtimoiy-maişiy muammolarini tuman (şahar) içki işlar organlari xulosalariga asosan tezkorlik bilan hal qiliş uçun şaxsan masʼul hisoblanadi va tegişli manzilli çoralarni köradi; • mahallalarda içki işlar organlarining keçayu-kunduz xizmatini hamda kuç-vositalarning tezkor harakatlanişini taʼminlaş maqsadida kamida 2 nafar, vaziyatdan kelib çiqib 3 nafargaça profilaktika inspektorlari (şundan bittasi profilaktika katta inspektori) ştati taşkil etiladi, kamida 2 nafardan iborat patrul-post xizmati naryadlarining xizmati yölga qöyiladi hamda tezkor xodim biriktiriladi; • mahallalarda bosqiçma-bosqiç mahalla huquq-tartibot maskanlari faoliyati yölga qöyiladi; • mahallalarda profilaktika katta inspektori lavozimlarida profilaktika sohasida köp yillik amaliy iş tajribasiga ega bölgan xodimlar xizmat ötaşi yölga qöyiladi; • har hafta payşanba — «huquqbuzarliklar profilaktikasi kuni»da mahallalarga biriktirilgan viloyat darajasidagi içki işlar organi masʼul rahbarlari profilaktika katta inspektorlari bilan birga ularning vazifasini bajaradi (amaliy mahoratini körsatadi);",
+    "Konsepsiya, 8-band (b)": "mahallalarda ijtimoiy profilaktika tizimi taʼsirçanligi va natijadorligini oşiriş borasida manzilli tadbirlarni uyğunlikda amalga oşiriş. Unga köra: • profilaktika katta inspektorlari boşçiligida «mahalla yettiligi» tomonidan mahallalarda taʼlim muassasalari tomonidan taqdim etilgan alohida metodika asosida ijtimoiy profilaktika obyektlariga aniqlik kiritiladi; • huquqbuzarliklar sodir böliş ehtimoli yuqori bölgan joy (obyekt)lar, şuningdek, huquqbuzarlik sodir qiliş yoki jinoyat qurboniga aylaniş ehtimoli yuqori bölgan şaxslar böyiça «mahalla yettiligi» aʼzolari nomma-nom taqsimlanadi (javobgarlik hududi va şaxslar biriktiriladi); • viloyat va tuman darajasida biriktirilgan masʼul rahbarlar mahallalar uçun tasdiqlangan «yöl xarita»larning natijadorligi böyiça joyiga çiqqan holda haftalik sörovni amalga oşiradi; • mahallalarda sodir etilgan jinoyatlar mahallaga biriktirilgan masʼul tomonidan mahalla aholisi örtasida, şuningdek, sud hukmi çiqqandan söng jinoyat sodir qilgan şaxsning yaşaş köçasida (mahallasida) muhokama qilinadi; • tuman (şahar) xalq deputatlari har oyda joyiga çiqqan holda mahallalarga biriktirilgan masʼul rahbarlarning jinoyatçilikning oldini oliş va mahallada kriminogen vaziyatni yaxşilaş borasida olib borayotgan işlari yuzasidan hisobotini eşitib, ularning faoliyatiga baho beradi va amaliy jihatdan kömaklaşadi; • tuman (şahar) xalq deputatlari tomonidan mahallada sodir etilgan jinoyatlarning asl omillari aynan «mahalla yettiligi»ning faoliyatiga yoxud boşqa davlat organlari mutasaddilarining faoliyatiga taalluqliligi böyiça xulosalar tayyorlanadi va taʼsir çoralari töğrisida taklif kiritiladi; • mahalla raisi, xotin-qizlar faoli va yoşlar yetakçilariga ijtimoiy profilaktika tadbirlarining natijadorligi böyiça samaradorlik körsatkiçlari (KPI) asosida qöşimça haq tölaş amaliyoti yölga qöyiladi;",
+    "Konsepsiya, 8-band (d)": "innovatsion va raqamli texnologiyalarni keng joriy qiliş, atrof-muhitni loyihalaştiriş orqali jinoyatçilikning oldini oliş konsepsiyasi asosida mahallalarda «namunali xavfsiz köça» va «namunali xavfsiz uy» loyihalarini taşkil etiş. Bunda: • «Xavfsiz şahar» yagona integratsiyalaşgan tizimlarini yaratiş va rivojlantiriş konsepsiyasi doirasida mahallalar hududi tungi yoritqiçlar va kuzatuv kameralari hamda sunʼiy intellekt bilan işlovçi maxsus dasturiy taʼminot bilan töliq qamrab olinadi; • mahallaning kirib-çiqiş joylari mahalliy budjet hamda boşqaruv servis kompaniyalari hisobidan intellektual videokameralar bilan jihozlanib, hududiy içki işlar organlari hamda profilaktika katta inspektori xizmat planşetiga integratsiya qilinadi; • mahallalarda jamoat tartibini saqlaş va huquqbuzarliklarning oldini oliş faoliyatida uçuvçisiz uçiş apparatlaridan foydalaniş yölga qöyiladi; • CPTED konsepsiyasining milliy standartlari işlab çiqiladi va şaharsozlik qoidalari hamda normalariga tatbiq etiladi, xususan, atrof-muhitni loyihalaş, turarjoylar, bino-inshootlar, bozorlar, savdo majmualari, boğ va boşqa jamoat joylarini qurişda yangi standartlarga rioya etiladi; • mahalladagi jamoat joylari, köp qavatli turarjoy va uylar oldi (yölaklar)da «taşviş» tugmalari örnatiladi va ularga xizmat körsatiş mahalliy budjet hamda boşqaruv servis kompaniyalari hisobidan moliyalaştiriladi; • mahallalar hududidagi davlat va nodavlat idora va taşkilotlar, bank, savdo va bozor majmualari atrofida, metroning aholi gavjum bekatlari va avtoturargohlarda jinoyatdan jabrlaniş ehtimolini oldini oliş böyiça taşkilot va idoralar masʼul rahbarlariga şaxsiy javobgarlik belgilanadi;",
+    "Konsepsiya, 8-band (g)": "mahallalarda jismoniy va yuridik şaxslar mol-mulkini qöriqlaş qamrovini izçil oşirib boriş. Bunda: • içki işlar organlari qöriqlaş xizmatining xizmat körsatiş tasdiqlangan tariflari asosida jismoniy va yuridik şaxslarning mol-mulkini qöriqlaşni yangi mexanizmlar asosida amalga oşiriş çoralari köriladi; • bozorlar, savdo markazlari, avtoşohbekatlar, metroning aholi gavjum bölgan bekatlari va istirohat boğlari, restoranlar, kafe, bar va boşqa köngiloçar maskanlar, şuningdek, böş turgan xonadonlar uçun qöriqlaş xizmatidan foydalaniş majburiy qilib belgilanadi; • tuman (şahar) markazidan uzoqda joylaşgan hududlarda mahalladagi kriminogen vaziyat barqaror bölgunga qadar viloyatning mahalliy budjeti hisobidan majburiy qöriqlaş-patrul guruhini taşkil etiş çoralari köriladi;",
+    "Konsepsiya, 8-band (j)": "mahallalarda aholining huquqiy ongini oşiriş, sport va soğlom turmuş tarzini tarğib qiliş, huquqbuzarliklarga murosasizlik muhitini yaratişda ijtimoiy hamkorlikni rivojlantiriş. Bunda: • hududiy madaniyat bölimlari tomonidan har oyda mahallalarda aholining huquqiy ongi va madaniyatini oşiriş, huquqbuzarlikka nisbatan murosasiz munosabatda böliş, halol mehnat qiliş, soğlom turmuş tarzini tarğib qiliş va madaniy hordiq çiqarişiga qaratilgan tarğibot kompaniyalari ötkaziladi; • jamoatçilik vakillarining huquqni muhofaza qiluvçi organlar bilan hamkorligini mustahkamlaş va qöşimça rağbatlantiriş mexanizmlari işlab çiqiladi; • mahallalarda jinoyatçilikning oldini oliş borasida «mahalla yettiligi» tomonidan fuqarolar örtasida tarğibot-taşviqot işlarini olib boruvçi «mahalla tarğibotçisi» jamoatçilik guruhlari taşkil etiladi; • huquqbuzarliklar profilaktikasi tizimini rivojlantiriş jamğarmalari hisobidan mahallalarda xizmat ötayotgan profilaktika (katta) inspektorlariga mehnatga haq tölaşning eng kam miqdorining ikki baravari miqdorida maxsus ustama tölaş va uşbu mahalla yil yakuni bilan «qizil» toifadan çiqarilsa rağbatlantiriş tariqasida mehnatga haq tölaşning eng kam miqdorining bir baravari miqdorida bir yil davomida qöşimça ustama haq tölaş amaliyoti yölga qöyiladi; • yil yakuni böyiça mahalladagi kriminogen vaziyatni barqarorlaştirişga erişgan (kömaklaşgan) davlat organlari va jamoatçilik taşkilotlari vakillarini Boş prokuratura qoşidagi muvofiqlaştiruvçi ştab taklifiga köra tegişli vazirlik va idoralarning budjetdan taşqari jamğarmalari hisobidan rağbatlantiriş çoralari köriladi;",
+    "Konsepsiya, 8-band (v)": "alohida toifadagi şaxslar (voyaga yetmaganlar, yoşlar, ayollar, işsizlar, muqaddam sudlanganlar, probatsiya hisobida turganlar va boşqalar) bilan manzilli, taʼsirçan işlarni tizimli taşkil qiliş. Bunda: • ijtimoiy profilaktika obyektlari, ayniqsa, oila-turmuş doirasida huquqbuzarliklar sodir etuvçi şaxslarning (janjalkaş va nizoli oilalar) holidan majburiy ravişda kamida har uç kunda xabar oliş amaliyoti yölga qöyiladi; • adliya organlari tomonidan fuqarolik va jinoyat işlari böyiça sudlarda nizolaşayotgan oilalarga huquqiy maslahatlar berib boriş amaliyoti yölga qöyiladi; • tajriba tariqasida ijtimoiy profilaktika obyektlari holidan xabar oliş tizimining taʼsirçanligini oşiriş uçun «mahalla yettiligi»ning elektron planşetlari orqali ijtimoiy profilaktika obyektlarini biometrik identifikatsiya qiliş amaliyoti yölga qöyiladi; • voyaga yetmaganlar tomonidan sodir etilişi mumkin bölgan huquqbuzarliklarning profilaktikasini samarali taşkil etiş maqsadida içki işlar organlari voyaga yetmaganlar masalalari böyiça inspektor-psixologlar huquqbuzarliklar sodir etiş ehtimoli yuqori bölgan öquvçilarni aniqlaş va ular bilan manzilli işlaşni taşkil etiş faoliyatini «mahalla yettiligi» bilan birgalikda har oy yakunida muhokama etib boradi; • mahallalarda «mahalla yettiligi» vakillarining kasbiy mahoratini oşiriş borasida biriktirilgan taʼlim taşkilotlari, adliya organlari rahbarlari tomondan amaliy mahorat darslari (master-klass) ötkaziladi; • Kriminologiya tadqiqot instituti tomonidan Özbekiston mahallalari uyuşmasi mablağlari hisobidan malakali xodimlar hamda kriminolog olimlar jalb qilingan holda mahallalar kesimida maqsadli ilmiy-amaliy tadqiqotlar ötkaziladi;",
+    "Konsepsiya, 8-band (z)": "mahalladagi jinoyatçilik va huquqbuzarliklarning asl omillarini tizimli ravişda ilmiy yondaşgan holda taʼlim muassasalari tomonidan örganib boriş. Bunda: • Kriminologiya tadqiqot instituti, Içki işlar vazirligi Akademiyasi, Huquqni muhofaza qiliş akademiyasi, Toşkent davlat yuridik universiteti va Jamoat xavfsizligi universiteti biriktirilgan hududlardagi mahallalarni ilmiy-amaliy tanqidiy örganib, takliflar (xulosa va tavsiyalar) işlab çiqadi va amaliyotga tatbiq etiş natijadorligini taʼminlaydi; • taʼlim muassasalarining birinçi rahbarlarining «ilmiy xulosa — tavsiya — natija» tamoyiliga şaxsan javobgarligi belgilanadi; • mahallalarda ilmiy xulosa va tavsiyalar (metodika)larning tatbiq etilişi natijasida baholaş reytingiga muvofiq, ularning natijadorligi (mahallalardagi barqarorlik darajasi, «qizil» toifadan çiqişi va boşqa) böyiça taʼlim muassasalarining samaradorlik reytingi yuritiladi. • 3-bob. Konsepsiyani amalga oşirişdan kutilayotgan natijalar",
+    "Konsepsiya, 9-band": "Konsepsiyani amalga oşiriş orqali quyidagilarga erişiladi: • mahallalarda ijtimoiy profilaktika obyektlarini barvaqt aniqlaş va ular bilan uzluksiz, doimiy va tizimli işlaş mexanizmi yaratiladi; • 2025-yil yakuniga qadar jismoniy şaxslar mol-mulkini texnik qöriqlaş qamrovi — 30 foizga, yuridik şaxslar mol-mulkini qöriqlaş qamrovi 60 foizga olib çiqiladi; • mahallalardagi jinoyat sodir etişga qulay, ovloq va çekka joylar xavfsiz joylarga aylantiriladi; • fuqarolarda mahalladagi tinçlik va osoyiştalikka daxldorlik hissi va fuqaroviy javobgarlik tuyğusi şakllantiriladi; • ijtimoiy profilaktika obyektlari holidan doimiy xabar olişni yölga qöyiş orqali jinoyatlarning barvaqt oldi olinadi va oiladagi haqiqiy muhit örganib boriladi; • «mahalla yettiligi» faoliyati töliq raqamlaştiriladi, barça platformalarni birlaştiriş orqali yagona boşqaruv va nazorat mexanizmlari yölga qöyiladi; • jinoyatlarning barvaqt oldini oliş va «issiq izi»dan oçiş samaradorligi oşadi; • davlat organlari va jamoatçilik örtasida işonçli ijtimoiy hamkorlik yölga qöyiladi; • «mahalla yettiligi» va davlat organlariga ilmiy-uslubiy kömaklaşib boriladi, maqsadli ilmiy-tadqiqot loyihalari orqali dolzarb muammolarning ilmiy yeçimlari işlab çiqiladi.",
+    "Konsepsiya, 10-band": "Respublika idoralararo muvofiqlaştiriş işçi guruhi aʼzolari tomonidan alohida reja-grafik asosida mahallalarda amalga oşirilayotgan işlar, Konsepsiya va «yöl xarita»larida belgilangan vazifalar ijrosi holati tanqidiy örganilib, ularga amaliy va uslubiy kömak körsatiladi hamda taʼsir çoralari köriladi.",
+    "Konsepsiya, 11-band": "Davlat hokimiyati va boşqaruvi organlari mansabdor şaxslari öz xizmat majburiyatlari yuzasidan murakkab mahallalarda jinoyatçilikni jilovlaş borasida zarur çora-tadbirlar belgilanişi hamda ularning öz vaqtida amalga oşirilişini taʼminlamaganligi uçun qonun hujjatlariga muvofiq javobgarlikka tortiladi.",
+    "Konsepsiya, 12-band": "Respublika idoralararo muvofiqlaştiriş işçi guruhi tomonidan hisobot yili yakunida mahallalarda amalga oşirilgan taşkiliy-profilaktik tadbirlar hamda manzilli çoralar, şu jumladan biriktirilgan masʼullar faoliyati natijadorligi tanqidiy muhokama qilinib, uşbu Konsepsiyada nazarda tutilgan manzilli çora-tadbirlarni keyingi yilda davom ettiriş zarurati mavjud mahallalar va ularga biriktirilgan masʼul rahbarlar röyxatini tasdiqlaş uçun Boş prokuror va içki işlar vaziriga kiritiladi",
+    "Talablar, 1-band": "Uşbu Namunaviy talablar kriminogen vaziyati murakkab va oğir mahallalarda (keyingi örinlarda — oğir mahallalar) «namunali xavfsiz köça» va «namunali xavfsiz uy»larni taşkil etişning minimal talablari va tartibini belgilaydi.",
+    "Talablar, 2-band": "Oğir mahallalarda «namunali xavfsiz köça» va «namunali xavfsiz uy»lar taşkil etişning maqsadlari: • jamoat joylari (şu jumladan, aholi gavjum böladigan joylar), köçalar, köp qavatli uylarning kiriş yölaklarida nazorat tizimini joriy etiş orqali xavfsiz muhitni yaratiş; • fuqarolar hayoti, soğliği va mol-mulkiga har qanday tajovuzlarning oldini oliş maqsadida huquqbuzarliklar profilaktikasiga zamonaviy raqamli texnologiyalar va texnik vositalarni keng joriy etiş.",
+    "Talablar, 3-band": "Oğir mahallalarda «namunali xavfsiz köça» va «namunali xavfsiz uy»lar taşkil etişning asosiy vazifalari: • mahallalarning kiriş-çiqiş joylarini yuzni tanib oluvçi, transport vositasi davlat raqamini aniqlovçi dasturiy-texnik vositalar bilan jihozlaş, ularni içki işlar organlari axborot tizimlari bilan integratsiya qiliş; • jismoniy va yuridik şaxslar mol-mulkini qöriqlaş qamrovini oşiriş; • jinoyat sodir etiliş ehtimoli yuqori bölgan xilvat (ovloq) joylarni texnik tartibga soliş; • hududlarning tungi vaqtlarda yoritilişi, kuzatuv kameralari bilan nazoratga olinişi, «taşviş» tugmalari qamrovi oşirilişi, köp qavatli uylar kiriş eşigiga domofonlar örnatilişini taʼminlaş; • köça böylab uylarda yaşovçi barça fuqarolarning jinoyatdan jabrlaniş ehtimolining oldini oliş maqsadida texnik-profilaktik işlar olib boriş.",
+    "Talablar, 4-band": "Infratuzilmaviy talablar: • tungi vaqtda köçaning aholi istiqomat qiladigan va harakatlanadigan qismi töliq yoritilişi; • berk köçalar, içki yölaklar va aholi kam yuradigan, jinoyat sodir etilişi ehtimoli bölgan qoronğu hududlarning qisman yoritilişi; • transport vositalari uçun avtoturargohlarning texnik kuzatuv talablariga javob berişi; • köçalarda noqonuniy (yoyma) savdo rastalari faoliyati tartibga solinişi; • qarovsiz yertöla, çordoq va çiqindixonalar mavjud bölmasligi.",
+    "Talablar, 5-band": "Texnik talablar: • jinoyat sodir etilişi ehtimoli yuqori bölgan joylar hamda köp qavatli uylarning hovli qismi töliq kuzatuv kameralari bilan qamrab olinişi va «taşviş» tugmalarining örnatilişi; • xonadonlar, savdo va maişiy xizmat körsatiş şoxobçalari, köngiloçar maskanlar, kafe, restoran va barlarning qöriqlovga olinişi; • videokuzatuv kameralarining profilaktika inspektori xizmat planşetiga integratsiya qilinişi; • xöjalik yurituvçi subyektlar tomonidan öz hududiga kuzatuv kameralari va yoritiş çiroqlari örnatilişi; • köçaning kiriş-çiqiş joylariga yuzni tanib oluvçi intellektual kameralar örnatilişi; • köp qavatli uylarning kiriş eşiklariga xonadonlardan boşqariluvçi domofonlarning örnatilişi hamda yölaklardagi eşiklar avtomatik yopilişi taʼminlanişi, şuningdek, huquq-tartibot idoralari va masʼul xodimlarning telefon raqamlari joylaştirilişi; • dökonlar, xonadonlar, köp qavatli uylar va boşqa ijtimoiy obyektlarga «hudud kamera nazoratida» kabi stikerlarning örnatilişi.",
+    "Talablar, 6-band": "Kuç-vositalarga bölgan talablar: • voqea va hodisalarga tezkor javob beriş tizimi talab darajasida yölga qöyilganligi, ayniqsa, tungi vaqtda kuç-vositalarning harakatlaniş algoritmi belgilanişi; • köçaboşi, uyboşi tayinlanganligi, jamoatçilik, köngillilar guruhi va mahalla hamkorligi yölga qöyilişi; • viloyat va şahar markazlaridagi jinoyat sodir etilişi ehtimoli yuqori bölgan va aholi köp töplanadigan joylarda patrullik yönalişlari yölga qöyilişi; • profilaktika (katta) inspektori lavozimi malakali xodimlar bilan töliq jamlanişi, «mahalla yettiligi» tarkibida vakant lavozim bölmasligi.",
+    "Talablar, 7-band": "Ijtimoiy-iqtisodiy çoralar: • köça böylab uylarda hamda köp kvartirali uylarda yaşovçi barça fuqarolarning jinoyatdan jabrlaniş ehtimolining oldini oliş maqsadida profilaktik işlar olib borilişi (bukletlar, flayerlar tarqatilganligi); • köça böylab uylarda hamda köp kvartirali uylarda yaşovçi ijtimoiy profilaktika obyektlarining muammolari öz vaqtida hal qilinişi; • köça böylab uylarda hamda köp kvartirali uylarda yaşovçi alohida toifadagi şaxslar bilan tizimli işlaş yölga qöyilişi.",
+    "Talablar, 8-band": "Oğir mahallalarda «namunali xavfsiz köça» va «namunali xavfsiz uy»lar taşkil qiliş böyiça aniq vazifalar har çorak va har oyda mahalla, tuman va viloyat darajasida işlab çiqiladigan «yöl xaritalar»ga manzilli kiritiladi va muddatlari belgilanadi.",
+    "Talablar, 9-band": "Oğir mahallalarda «namunali xavfsiz köça» va «namunali xavfsiz uy»lar taşkil qiliş uçun viloyat va tuman (şahar) hokimlariga budjet va budjetdan taşqari mablağlaridan, şuningdek, qonunçilikda taqiqlanmagan boşqa mablağlardan maqsadli va manzilli foydalanişga, mahalla raislariga mahallaning jamğarmasi mablağlaridan foydalanişga ruxsat beriladi.",
+    "Talablar, 10-band": "Hududlarda «namunali xavfsiz köça» va «namunali xavfsiz uy»larni taşkil qilişga biriktirilgan masʼullar, mahalla raisi, tuman (şahar) va viloyat hokimlari şaxsan javob beradilar.",
+    "Talablar, 11-band": "Oğir mahallalarda taşkil etilayotgan «namunali xavfsiz köça» va «namunali xavfsiz uy»larning talab darajasida ekanligi Boş prokuratura va Içki işlar vazirligining qöşma işçi guruhlari tomonidan baholab boriladi.",
+    "Talablar, 12-band": "«Mahalla yettiligi» tomonidan «namunali xavfsiz köça» va «namunali xavfsiz uy»larning boşlaniş va tugaş nuqtalariga uşbu ijtimoiy maqomni bildiradigan stikerlar örnatilişi va aholining xabardorligini taʼminlaş çoralari köriladi.",
+    "Talablar, 13-band": "«Namunali xavfsiz köça» va «namunali xavfsiz uy»larni talab darajasida taşkil etgan, mahallalarda keskin özgariş qilgan, xavfsiz muhit yaratganlarni, şuningdek, taşkil qilişda homiylik (xayriya) körsatgan yuridik va jismoniy şaxslarni mahalliy hokimliklar vakolatida doirasida rağbatlantiriş çoralari köriladi.",
+    "Talablar, 14-band": "Mazkur talablar minimal hisoblanadi hamda qöşimça boşqa tadbirlarni amalga oşiriş mumkin"
+   }
+  },
+  {
    "id": "pq2026",
    "daraja": "Prezident qarori",
    "nom": "Respublika mahallalarida xavfsiz muhitni yaratiş yönalişida yaxlit manzilli işlaş tizimini joriy etişga qaratilgan qöşimça çora-tadbirlar töğrisida",
    "raqam": "PQ-1-son",
    "sana": "05.01.2026",
    "holat": "kuçda",
-   "izoh": "Yaxlit manzilli işlaş tizimini joriy etadi va masʼul rahbarlarning vazifalarini belgilaydi. Qöllanma naşrga tayyorlangan paytda qabul qilingan, şuning uçun unda aks etmagan.",
+   "izoh": "Yaxlit manzilli işlaş tizimini joriy etadi va masʼul rahbarlarning vazifalarini belgilaydi. Ilovasida «Ijtimoiy profilaktika haftaligi»ni ötkaziş tartibi töğrisidagi Nizom bor. Qöllanma naşrga tayyorlangan paytda qabul qilingan, şuning uçun unda aks etmagan. Qaror va Nizom matni taqdim etilgan nusxadan (Qonunçilik maʼlumotlari milliy bazasi, 07.01.2026) kiritilgan.",
    "havola": "https://lex.uz/docs/7973611",
-   "bandlar": {}
+   "bandlar": {
+    "1": "Quyidagilar uşbu qarorning asosiy maqsadlari etib belgilansin: (a) ijtimoiy profilaktika samaradorligini oşirişni ustuvor vazifa etib belgilagan holda mahallalarda xavfsiz muhitni işonçli taʼminlaş böyiça manzilli profilaktik çora-tadbirlar tizimini samarali joriy etiş orqali jinoyatçilikni keskin kamaytiriş; (b) oila-turmuş munosabatlari doirasida hamda ayollar va yoşlar tomonidan sodir etilayotgan jinoyatlarning asl omillarini ilmiy yondaşuvlar asosida tahlil qiliş orqali ularning barvaqt oldini oliş böyiça yangi işlaş mexanizmlarini belgilaş; (v) har qanday noqonuniy holatlar yuzasidan murojaatlarga tezkorlik bilan munosabat bildiriş tizimini yaratiş, bu boradagi faoliyatni bevosita joylarda samarali yölga qöyiş orqali aholi roziligiga erişiş.",
+    "2": "Quyidagilar barça masʼul idoralar va muassasalar uçun mahallalarda xavfsiz muhitni yaratiş böyiça taşkiliy-profilaktik çora-tadbirlarni amalga oşirişning ustuvor vazifalari etib belgilansin: (a) Özbekiston Respublikasi Prezidentining 2025-yil 3-yanvardagi «2025-yilda respublika mahallalarida xavfsiz muhitni yaratiş va huquqbuzarliklarning barvaqt oldini oliş tizimi samaradorligini yanada oşiriş böyiça çora-tadbirlar töğrisida»gi PQ-1-son qarori bilan belgilangan mexanizmlariga muvofiq işlarni davom ettiriş; (b) har bir mahallada kriminogen vaziyatga salbiy taʼsir etuvçi omillar bilan işlaşning mahallalar kesimida har çoraklik manzilli çora-tadbirlarini belgilaş hamda ularning mahalla — tuman — viloyat darajasida ijrosi uçun bevosita masʼul rahbarlarni biriktiriş va zimmalariga aniq javobgarlikni yuklaş; (v) mahalla hududida aholining ijtimoiy-maişiy muammolarini hal etiş orqali oldini oliş mumkin bölgan har bir jinoyat böyiça mahalliy hokimliklarning masʼuliyatini oşiriş, ijtimoiy profilaktika subyektlari tomonidan amalga oşirilgan tadbirlar samaradorligi yuzasidan qatʼiy sörov tizimini yölga qöyiş; (g) oila-turmuş munosabatlari doirasida hamda ayollar va yoşlar tomonidan sodir etiladigan jinoyatlarni «ilmiy xulosa — tavsiya — natija» tamoyili asosida joylarga çiqqan holda maqsadli ilmiy-amaliy örganiş orqali samarali taşkiliy-huquqiy çoralarni belgilaş; (d) mahallalardagi jamoat joylarda huquqbuzarliklarning barvaqt oldini oliş yönalişiga zamonaviy axborot-kommunikatsiya va sunʼiy intellekt texnologiyalarini, ijtimoiy profilaktikaga masʼul idoralar va muassasalar tomonidan körilayotgan çoralarning samaradorligi ustidan elektron nazorat tizimini keng joriy etiş.",
+    "3": "Belgilansinki, mahallalarda jinoyatçilikning barvaqt oldini oliş böyiça samarali tizimni yölga qöyişga qaratilgan manzilli işlarni taşkil etiş maqsadida 2026-yilda hududlar masʼul rahbarlar va muassasalarga quyidagi tartibda nomma-nom biriktiriladi: (a) kriminogen vaziyati oğir mahallalar — tuman (şahar) hokimlari, prokurorlari hamda içki işlar organlari boşliqlari va ularning örinbosarlariga; (b) beş yildan buyon «qizil» toifada bölayotgan mahallalar — Milliy gvardiyaning hududiy boşqarmalari boşliqlari, viloyat darajasidagi içki işlar organlari rahbarlarining va hokimlarning örinbosarlariga; (v) uç yildan buyon «qizil» toifada qolayotgan mahallalar — huquq-tartibot idoralarining taʼlim va ilmiy taşkilotlariga; (g) kriminogen vaziyati eng oğir tuman va şaharlar — viloyatlar darajasidagi prokurorlarning va içki işlar organlari rahbarlarining birinçi örinbosarlariga; (d) ayollar jinoyatçiligi, spirtli içimlik va giyohvandlikka ruju qöygan şaxslar jinoyatçiligi hamda nizoli oilalar salmoği eng yuqori bölgan mahallalar — tegişinça viloyatlar darajasidagi oila va xotin-qizlar, soğliqni saqlaş hamda adliya boşqarmalari boşliqlariga.",
+    "4": "Şunday tartib örnatilsinki, unga muvofiq: (a) biriktirilgan masʼul rahbarlar va muassasalar zimmasiga öz hududlarida huquqbuzarliklarning barvaqt profilaktikasini taşkil etiş namunasini yaratiş, hududiy «yöl xaritalari» bilan belgilangan çora-tadbirlarning tölaqonli amalga oşirilişini taʼminlaş hamda ijtimoiy profilaktika tizimini samarali yölga qöyiş böyiça qatʼiy şaxsiy javobgarlik yuklanadi; (b) Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri, tuman (şahar) hokimlari har oyda bevosita özlari kamida ikkita kriminogen vaziyati oğir va murakkab mahallalarga borgan holda yoşlar, ayollar va işsizlarga nisbatan belgilangan ijtimoiy profilaktika tadbirlarini amalga oşiriş holatini tanqidiy örganadi hamda ularning ijtimoiy-maişiy muammolarini bartaraf etiş böyiça manzilli çoralar köradi; (v) har oy yakunida Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimlari tomonidan mahallalarda sodir etilgan ijtimoiy-maişiy tusdagi jinoyatlarning sabablari va ularni keltirib çiqargan omillarni tanqidiy muhokama qiladi va harakatsizlikka yöl qöygan ijtimoiy profilaktikaga masʼul taşkilotlar rahbarlariga nisbatan çoralar köradi; (g) ijtimoiy moslaştiriş dasturi yakunlangandan söng ijtimoiy profilaktika obyektlari tomonidan jinoyatlar sodir etilişining oldini oliş maqsadida uşbu şaxslarning turmuş tarzi bir yil davomida monitoring qilib boriladi; (d) respublika mahallalarida ilovaga muvofiq tartibda mahalliy hokimliklar rahbarligida «Ijtimoiy profilaktika haftaligi»ni ötkaziş amaliyoti yölga qöyiladi; (j) Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri, tuman (şahar) hokimlari tomonidan hududiy prokurorlar va içki işlar organlari rahbarlarining har çorakda kiritiladigan qöşma takliflariga asosan mahallada jinoyatçilikni jilovlaş yönalişida masʼul davlat idoralarining kamida 15 nafar örnak körsatgan rahbar va xodimlari mahalliy budjet daromadlarining prognozdan oşirib bajarilgan qismi hisobidan mehnatga haq tölaş fondi (pul taʼminoti)ning bir baravari miqdorda pul mukofoti bilan rağbatlantirib boriladi.",
+    "5": "Mahallalarda huquqbuzarliklarning barvaqt profilaktikasi borasidagi işlarni kompleks taşkil etiş maqsadida Boş prokuratura huzurida tuzilgan Respublika idoralararo muvofiqlaştiriş işçi guruhi (keyingi örinlarda — Muvofiqlaştiriş işçi guruhi) öz faoliyatini belgilangan tartibda davom ettirsin.",
+    "6": "Muvofiqlaştiriş işçi guruhi (B. Valiyev, A. Raxmatullayev): (a) 2026-2027-yillarda har çorakda respublika mahallalarida xavfsiz muhit yaratiş va huquqbuzarliklarning barvaqt oldini olişning samarali taşkiliy-texnik tizimini şakllantirişga qaratilgan har bir hudud kesimida asosiy maqsadli körsatkiçlarni tasdiqlab borsin hamda ularga erişiş holati ustidan nazoratni taʼminlasin; (b) Qoraqalpoğiston Respublikasi Vazirlar Kengaşi, viloyatlar va Toşkent şahar hokimliklari tomonidan har bir hudud va kriminogen vaziyati oğir mahallalar kesimida Özbekiston Respublikasi Prezidentining 2025-yil 3-yanvardagi PQ-1-son qarori bilan tasdiqlangan mahalla — tuman — viloyat darajalaridagi manzilli çora-tadbirlarning namunaviy «yöl xaritalari» asosida har çoraklik hududiy «yöl xaritalari»ni işlab çiqiş va ijroga qaratişni taşkil qilsin; (v) mahallalarda huquqbuzarliklarning barvaqt profilaktikasi borasidagi işlarning natijadorligini, şu jumladan, joylarga bevosita çiqqan holda tizimli ravişda baholasin, şuningdek, hududiy «yöl xaritalari»da nazarda tutilgan çora-tadbirlarning izçil, sifatli va öz vaqtida amalga oşirilişini doimiy ravişda qatʼiy nazorat (şu jumladan, elektron nazorat platformasi orqali) qilib borsin; (g) har oyda kamida ikkita viloyat kesimida mahallalarda amalga oşirilayotgan işlarning holati va natijadorligi böyiça barça masʼul idora va muassasalar bilan tanqidiy muhokamalar ötkazilişini hamda uşbu masalaga masʼuliyatsizlik bilan yondaşgan rahbarlarga nisbatan lavozimidan ozod etişgaça bölgan taʼsir çoralari körib borilişini yölga qöysin; (d) mahallalarda xavfsiz muhitni yaratiş işlariga munosib hissa qöşgan masʼul rahbarlar va xodimlarni har yili Mahalla tizimi xodimlari kuni munosabati bilan davlat mukofotlariga tavsiya qilib borsin.",
+    "7": "Belgilansinki: (a) mahallalarda xavfsiz muhit yaratiş yönalişida amalga oşirilgan işlar va ularning natijadorligi har oy yakunida — viloyat prokurorlari va içki işlar organlari boşliqlari huzurida, har çorak yakunida içki işlar vaziri va Boş prokuror huzurida tegişli viloyat va respublika rahbarlari iştirokida tanqidiy muhokama qilinadi hamda Özbekiston Respublikasi Prezidenti Administratsiyasiga tahliliy axborot hamda masʼullarni rağbatlantiriş yoki intizomiy jazolaş böyiça takliflar kiritib boriladi; (b) mazkur qarorga muvofiq hududlarga biriktirilgan masʼul rahbarlar va muassasalar tomonidan amalga oşirilgan işlar holati ustidan nazorat qiliş, şu jumladan, joylarga bevosita çiqqan holda ularning natijadorligini baholab boriş Muvofiqlaştiriş işçi guruhi va uning hududiy ştablari tomonidan taʼminlanadi.",
+    "8": "Quyidagilarga: (a) Boş prokurorning va içki işlar vazirining birinçi örinbosarlariga — jinoyatlarni hisobdan yaşiriş, respublika miqyosida kundalik hisobotlarga soxta maʼlumotlarni kiritiş holatlariga tubdan barham berişga qaratilgan qatʼiy nazorat tizimini yölga qöyiş böyiça; (b) Qoraqalpoğiston Respublikasi, viloyatlar va Toşkent şahri prokurorlari va içki işlar organlari rahbarlariga — jinoyat işini qözğatişni asossiz rad etiş, jinoyatlarni hisobdan yaşiriş va qasddan notöğri malakalaş holatlarining oldini olişga qaratilgan tizimli nazoratni taʼminlaş böyiça; (v) tuman (şahar) prokurorlari va içki işlar organlari rahbarlariga — aholining huquqbuzarlik haqidagi har qanday murojaatlarini sözsiz röyxatga oliş, körib çiqiş natijasida qabul qilingan qarorlarning qonuniyligini örganiş hamda barça jinoiy holatlar yuzasidan belgilangan tadbirlar öz vaqtida, qonuniy va tölaqonli amalga oşirilişini taşkil etiş böyiça şaxsiy javobgarlik yuklatilsin hamda bu borada qatʼiy çoralar körilişi töğrisida ogohlantirilsin.",
+    "9": "Içki işlar vazirligi (A. Taşpulatov): (a) 2026-yil yakuniga qadar fuqarolarning huquqbuzarliklar töğrisidagi oğzaki murojaatlarini soha va hududidan qatʼi nazar, içki işlar organlari xodimlarining xizmat planşetlari orqali real vaqt rejimida yagona tartibda qabul qiliş hamda tegişliligi böyiça tezkorlik bilan munosabat bildiriş amaliyotini yölga qöysin; (b) 2026-yil 1-noyabrga qadar fuqarolar tomonidan mahalla profilaktika inspektorlari bilan onlayn muloqot qiliş, foto, audio, video va taşviş xabarlarini yuboriş, şuningdek, ularning faoliyatiga baho beriş imkoniyatini beruvçi «Mening inspektorim» mobil ilovasini işlab çiqiş va ommalaştiriş çoralarini körsin; (v) manfaatdor vazirlik va idoralar bilan birgalikda 2026-yil 1-mayga qadar oila-turmuş munosabatlari doirasida sodir etiladigan jinoyatlarning oldini oliş maqsadida nizoli oilalar haqidagi maʼlumotlarni töplaş, tahlil qiliş va monitoring qiliş imkonini beradigan «E-ijtimoiy profilaktika» axborot tizimining «E-nizoli oila» modulini joriy etiş va modulni sudlar örtasida töğridan-töğri integratsiya qiliş çoralarini körsin; (g) 2026-yil 1-iyulga qadar Özbekiston Respublikasi Prezidentining 2025-yil 3-yanvardagi PQ-1-son qarori bilan belgilangan tartibda tahlillardan kelib çiqqan holda boşqa hududlarning kriminogen vaziyat oğir va murakkab mahallalarida ham mahalla huquq-tartibot maskanlari faoliyatini yölga qöyiş hamda bunda jamoat xavfsizligini taʼminlaş va jinoyatçilikning oldini oliş böyiça tezkor harakatlaniş tizimini joriy etiş çoralarini körsin.",
+    "10": "Içki işlar vazirligi manfaatdor vazirlik va idoralar bilan birgalikda uç oy muddatda qonunçilik hujjatlariga uşbu qarordan kelib çiqadigan özgartiriş va qöşimçalar töğrisida Vazirlar Mahkamasiga takliflar kiritsin.",
+    "11": "Qaror ijrosini nazorat qiliş Özbekiston Respublikasi Boş vaziri A.N. Aripov va Özbekiston Respublikasi Prezidenti Administratsiyasi departament boşliği D.B. Kadirov zimmasiga yuklansin.",
+    "Haftalik Nizomi, 1-band": "Uşbu Nizom respublika mahallalarida «Ijtimoiy profilaktika haftaligi»ni ötkaziş tartibini belgilaydi.",
+    "Haftalik Nizomi, 2-band": "Uşbu Nizomda quyidagi asosiy tuşunçalar qöllanadi: (a) «Ijtimoiy profilaktika haftaligi» — respublika mahallalarida ijtimoiy profilaktika tadbirlari samaradorligini oşirişga qaratilgan haftalik taşkiliy, amaliy, uslubiy va boşqa çora-tadbirlar majmuasi; (b) «Ijtimoiy profilaktika haftaligi» taşkilotçilari — Qoraqalpoğiston Respublikasi Vazirlar Kengaşi, viloyat (tuman-şahar) hokimliklari, davlat organlari va idoralari, jamoatçilik tuzilmalari va mahalliy özini özi boşqariş organlari.",
+    "Haftalik Nizomi, 3-band": "Uşbu Nizom qoidalari barça davlat organlari, vazirlik va idoralar, mahalliy davlat hokimiyati organlari va mahalliy özini özi boşqariş organlariga nisbatan tatbiq etiladi.",
+    "Haftalik Nizomi, 4-band": "Respublika mahallalarida «Ijtimoiy profilaktika haftaligi»ni ötkazişdan asosiy maqsad: (a) mahallalarda ijtimoiy profilaktika samaradorligini oşiriş orqali huquqbuzarliklarning barvaqt oldini oliş; (b) ijtimoiy profilaktika obyektlarining muammolarini örganiş va ijtimoiy profilaktika tadbirlarini amalga oşiriş; (v) aholining huquqiy ongi va madaniyatini yuksaltiriş, ularni soğlom turmuş tarzi va sportga tarğib qiliş; (g) fuqarolarni jipslaştiriş, mahallalarda soğlom muhit yaratiş va fuqarolarda mahallaga daxldorlik hissini uyğotişdan iborat.",
+    "Haftalik Nizomi, 5-band": "Respublika mahallalarida ötkaziladigan «Ijtimoiy profilaktika haftaligi»dagi asosiy vazifalar quyidagilardan iborat: (a) ijtimoiy profilaktika obyektlari bilan ijtimoiy profilaktika tadbirlarini amalga oşiriş uçun xulosalar rasmiylaştiriş, ijroçilarga yönaltiriş va ijrosini taʼminlaş; (b) fuqarolarning huquqiy ongi va madaniyatini oşiriş, soğlom turmuş tarziga jalb qiliş böyiça taʼsirçan tarğibot kampaniyalarini olib boriş; (v) aholining ijtimoiy muammolarini aniqlaş va hal qiliş uçun viloyat (tuman, şahar) hokimlarining şaxsiy qabullarini ötkaziş; (g) aholining bandligini taʼminlaş, tadbirkorlikka jalb qiliş, ijtimoiy xizmatlardan foydalaniş imkoniyatini yaratiş maqsadida mehnat yarmarkalari, huquqiy maslahatxonalar taşkil etiş; (d) tarğibot kampaniyalariga taniqli şaxslar, xonandalar, aktyorlar, sportçilar va boşqa faollarini keng jalb qiliş.",
+    "Haftalik Nizomi, 6-band": "Tuman (şahar) hokimlari öz hududini örganiş davomida aniqlangan masalalarning dolzarbligidan kelib çiqqan holda «Ijtimoiy profilaktika haftaligi»ni bir oyda bir marotaba ötkaziş haqida takliflarni şakllantiradi va tegişliligi böyiça Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimiga kiritadi. Bunda: (a) takliflar bevosita kriminogen vaziyati oğir, uç va beş yildan buyon «qizil» toifada qolayotgan, ayollar jinoyatçiligi, spirtli içimlik va giyohvandlikka ruju qöygan şaxslar jinoyatçiligi hamda sudda nizolaşayotgan oilalar salmoği eng yuqori bölgan mahallalarni qamrab olişga qaratiladi; (b) taklifda haftalik ötkazilişi rejalaştirilgan mahallalarda amalga oşiriladigan çora-tadbirlarning aniq mexanizmi, muddati, ijroçisi va moliyaviy manbasi körsatilişi lozim.",
+    "Haftalik Nizomi, 7-band": "Barça tuman (şahar) hokimliklaridan kelib tuşgan takliflarga asosan «Ijtimoiy profilaktika haftaligi»ni Qoraqalpoğiston Respublikasi, viloyatlar va Toşkent şahri tuman (şahar)larida ötkaziş haqida Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimlarining farmoyişi qabul qilinadi.",
+    "Haftalik Nizomi, 8-band": "Farmoyişda «Ijtimoiy profilaktika haftaligi» ötkaziladigan kunlar hafta hisobida tumanlar va mahallalar kesimida ilovaga muvofiq belgilanadi.",
+    "Haftalik Nizomi, 9-band": "Farmoyiş ijrosini taʼminlaşga şaxsan tuman (şahar) hokimlari masʼul etib belgilanadi va Qoraqalpoğiston Respublikasi Vazirlar Kengaşi, viloyatlar va Toşkent şahri hokimliklarida taşkiliy qömita va idoralararo işçi guruh tuziladi.",
+    "Haftalik Nizomi, 10-band": "«Ijtimoiy profilaktika haftaligi» ötkaziladigan joy va aniq sana haqida ommaviy axborot vositalari (ijtimoiy tarmoqlar) orqali aholiga eʼlon qilinadi.",
+    "Haftalik Nizomi, 11-band": "Haftalik «Obod va xavfsiz mahalla» tamoyili asosida mahallalarda ijtimoiy profilaktika tadbirlarini amalga oşiriş tartibi töğrisidagi nizomga muvofiq ötkaziladi.",
+    "Haftalik Nizomi, 12-band": "«Ijtimoiy profilaktika haftaligi»ga Qoraqalpoğiston Respublikasi, viloyat va tuman (şahar) darajasidagi quyidagi idora va taşkilotlarning masʼullari jalb qilinadi: (a) adliya idoralari, soğliqni saqlaş bölimlari, «Inson» ijtimoiy xizmatlar markazlari, içki işlar bölimlari, prokuratura organlari, maktabgaça va maktab taʼlimi bölimlari, iqtisodiyot va moliya bölimlari, Yoşlar işlari agentligining hududiy bölinmalari, oila va xotin-qizlar bilan işlaş bölinmalari, banklar; (b) zaruriyatdan kelib çiqqan holda haftalik doirasida boşqa davlat va nodavlat taşkilotlarning masʼullari ham iştirok etişga jalb etilişi mumkin.",
+    "Haftalik Nizomi, 13-band": "«Ijtimoiy profilaktika haftaligi» doirasida quyidagi tadbirlar taşkil etiladi: (a) ijtimoiy profilaktika obyektlari hisoblangan va mazkur toifaga tuşiş ehtimoli bölgan şaxslar taklif qilinib, ularning muammolari örganiş va hal etişga alohida eʼtibor qaratiladi; (b) örganiş natijalari böyiça murojaatning tegişliligiga qarab huquqiy maslahatlar beriş bilan bir vaqtda masalani joyida hal etişga ustuvorlik beriladi; (v) mablağ bilan boğliq bölgan masalalar böyiça tegişli taşkilotlar, banklarni jalb qilgan holda ularni hal etiş çoralari köriladi; (g) işsizlarni işga joylaştiriş maqsadida hududdagi tadbirkorlik subyektlari jalb qilinadi; (d) işsizlarga tadbirkorlik faoliyati bilan şuğullaniş böyiça biznes loyihalari taklif qilinib, uning boşlanğiç sarf-xarajatlari yuzasidan tegişli kömak körsatiladi; (j) Qoraqalpoğiston Respublikasi, viloyat va Toşkent şahri darajasidagi rahbarlarning şaxsiy qabuli (har bir tuman (şahar)da) taşkillaştiriladi; (z) mehnat, bank va ijtimoiy xizmatlar yarmarkalari ötkaziladi (viloyat, tuman va şahar hokimlarining şaxsiy qabul kunlarida taşkillaştiriladi); (i) soğlom turmuş tarziga tarğib qiliş va madaniy hordiq çiqarişga qaratilgan tarğibot kampaniyalari ötkaziladi; (k) mahallalardagi ijtimoiy profilaktika obyektlarini aniqlaş, ularga ijtimoiy profilaktika tadbirlarini ötkaziş uçun xulosalar şakllantiriş va ijroga yönaltiriş («mahalla yettiligi» tomonidan) çoralari köriladi; (l) tadbir kunlik tahlil qilinadi va qabul qilingan fuqarolar, örganilgan muammolar, ularning qançasi joyida hal etilganligi böyiça sohalar kesimida umumlaştirilgan hisobot şakli yuritiladi; (m) haftalik yakunida barça hisobotlar umumlaştiriladi va erişilgan natijalar ommaviy axborot vositalari (ijtimoiy tarmoqlar)da yoritiladi; (n) haftalikni taşkil etiş davomida zaruriyat va aholining murojaatidan kelib çiqqan holda boşqa tadbirlar ham ötkazilişi mumkin.",
+    "Haftalik Nizomi, 14-band": "Mahallalarda aholining huquqiy ongi va madaniyatini oşiriş, soğlom turmuş tarziga tarğib qiliş va madaniy hordiq çiqarişiga qaratilgan tarğibot kampaniyalari aholi soni va joylaşuvidan kelib çiqqan holda beştagaça mahallani birlaştirgan holda ötkazilişi mumkin. Bunda: (a) mazkur tadbir tuman (şahar) hokimi tomonidan tasdiqlangan grafik asosida ötkaziladi; (b) tadbir ötkaziş uçun qulay joy tanlanadi va tadbirni yuqori saviyada taşkillaştiriş uçun homiylar jalb etilişi mumkin.",
+    "Haftalik Nizomi, 15-band": "«Ijtimoiy profilaktika haftaligi» yakunini sarhisob qilgan holda kelgusida iş samaradorligini oşiriş maqsadida adliya, sud va boşqa huquqni muhofaza qiluvçi organlar tomonidan «mahalla yettiligi» uçun ijtimoiy profilaktika böyiça qisqa muddatli seminar-treninglar ötkaziladi.",
+    "Haftalik Nizomi, 16-band": "«Ijtimoiy profilaktika haftaligi» yakuni, natijalari va tahlili böyiça tuman (şahar) hokimlari tomonidan tegişliligi böyiça Qoraqalpoğiston Respublikasi Jöqorği Kengesi, xalq deputatlari viloyatlar va Toşkent şahri kengaşlariga muhokama uçun axborot taqdim etiladi.",
+    "Haftalik Nizomi, 17-band": "Tuman (şahar) hokimlari «Ijtimoiy profilaktika haftaligi»ni taşkillaştirişda va qöyilgan vazifani bajarişda sustkaşlikka yöl qöygan mansabdor şaxslarga nisbatan tegişli taʼsir çoralarini qöllaş böyiça hamda öz vazifasiga sidqidildan yondaşgan, aholini keng qamrab olgan taşkilotçilarni rağbatlantiriş yuzasidan tegişli taşkilotlarga taklif kiritadi.",
+    "Haftalik Nizomi, 18-band": "Mahalliy hokimliklarning jamoatçilik bilan işlaşga masʼul xizmatlariga «Ijtimoiy profilaktika haftaligi» doirasida amalga oşirilgan işlar töğrisida ommaviy axborot vositalari (şu jumladan, ijtimoiy tarmoqlar)da keng yoritib boriş böyiça şaxsiy masʼuliyat yuklatiladi.",
+    "Haftalik Nizomi, 19-band": "Uşbu Nizom talablari buzilişida aybdor bölgan şaxslar qonunçilik hujjatlariga muvofiq javobgar böladi."
+   }
   },
   {
    "id": "vmq801",
@@ -2042,6 +2640,25 @@ const D = {
  ],
  "tarix": [
   {
+   "s": "12.12.2026",
+   "v": "1.2",
+   "n": [
+    "Xotin-qizlar faoli va Yoşlar yetakçisi uçun rol böyiça 8 ta savol-javob qöşildi (har biriga 4 tadan: biriktiriladigan şaxslar, dastur, muddatlar, nazorat va yakun). Ular mos rol tanlanganda körinadi."
+   ]
+  },
+  {
+   "s": "12.12.2026",
+   "v": "1.1",
+   "n": [
+    "Normativ bazaga ikki hujjat matni kiritildi: PQ-253 (18.08.2025) — qarorning mahalla xavfsizligiga oid bandlari, Konsepsiya va «namunali xavfsiz köça, namunali xavfsiz uy» namunaviy talablari; PQ-1 (05.01.2026) — qarorning barça 11 bandi va «Ijtimoiy profilaktika haftaligi» Nizomining 19 bandi.",
+    "Yangi bölim qöşildi: «Masʼul rahbarlar» — mahallalarda xavfsiz muhit yaratişda kimga qanday vazifa yuklangani, har bir vazifa yonida manba bandi bilan.",
+    "«Ijtimoiy profilaktika haftaligi» böyiça 15 ta savol-javob qöşildi: maqsadi, tartibi, muddati, iştirokçilari, tadbirlari, natijalarni yoritiş va javobgarlik. Qisqa söz yozilganda ham topiladi.",
+    "Masʼul rahbarlar, «namunali xavfsiz köça», Konsepsiya, «E-nizoli oila» moduli va «Mening inspektorim» ilovasi böyiça 7 ta savol-javob qöşildi.",
+    "Dastur yakunlangaç obyektlarning turmuş tarzi bir yil monitoring qilinişi (PQ-1/2026, 4-band «g») tegişli javobga qöşildi.",
+    "Qidiruv endi masʼul rahbarlar vazifalarini ham topadi; qöllanmada yöq javoblarda sahifa raqami örniga manba hujjati körsatiladi."
+   ]
+  },
+  {
    "s": "26.11.2026",
    "v": "1.0",
    "n": [
@@ -2083,6 +2700,479 @@ const D = {
    "q": "Xulosa tayyorlaş uçun profilaktika inspektoriga qança muddat beriladi?",
    "i": "Subyektlar uçun uç iş kuni, rad etilgan xulosani tuzatiş uçun beş iş kuni belgilangan. Ammo xulosani birinçi marta tayyorlaş va yuboriş muddati qöllanmada körsatilmagan.",
    "y": "Muddat boşqa normativ hujjatda belgilangan bölişi mumkin. Şuning uçun uni qöllanmadan emas, tegişli nizomdan aniqlaştiriş kerak."
+  }
+ ],
+ "vazifalar": [
+  {
+   "g": "Hududiy rahbarlar",
+   "n": "Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyatlar va Toşkent şahri hokimlari",
+   "t": "hokim hokimlar viloyat hokimi har oy mahalla boriş yöl xaritasi namunali xavfsiz köça uy haftalik farmoyiş taşkiliy qömita rağbat mukofot tanqidiy muhokama",
+   "v": [
+    [
+     "Har oyda bevosita özlari kamida ikkita kriminogen vaziyati oğir va murakkab mahallaga borib, yoşlar, ayollar va işsizlarga nisbatan belgilangan ijtimoiy profilaktika tadbirlari holatini tanqidiy örganadi hamda ularning ijtimoiy-maişiy muammolarini bartaraf etiş böyiça manzilli çoralar köradi.",
+     "PQ-1/2026, 4-band «b»"
+    ],
+    [
+     "Har oy yakunida mahallalarda sodir etilgan ijtimoiy-maişiy tusdagi jinoyatlarning sabablarini va ularni keltirib çiqargan omillarni tanqidiy muhokama qiladi, harakatsizlikka yöl qöygan ijtimoiy profilaktikaga masʼul taşkilotlar rahbarlariga nisbatan çoralar köradi.",
+     "PQ-1/2026, 4-band «v»"
+    ],
+    [
+     "Har bir kriminogen vaziyati murakkab mahalla uçun oylik «yöl xaritalari» manzilli işlab çiqilişi, ularning ijrosi taʼminlanişi hamda «namunaviy xavfsiz köça» va «namunaviy xavfsiz uy» loyihalari amalga oşirilişi uçun şaxsiy javobgar.",
+     "PQ-253, 3-band «a»"
+    ],
+    [
+     "Hududiy içki işlar organlari boşliqlari, prokurorlar va biriktirilgan taʼlim muassasasi rahbari bilan birgalikda har bir mahalla kesimida alohida oylik «yöl xaritalari»ni (tuman va mahalla kesimida) tasdiqlab, ijroga qaratadi.",
+     "Konsepsiya, 8-band «a»"
+    ],
+    [
+     "Har oyda hududiy «yöl xaritalari»dagi vazifalar ijrosi uçun har bir tumanning kriminogen vaziyati murakkab va oğir mahallalarida kamida ikkitadan «namunali xavfsiz köça» va «namunali xavfsiz uy» taşkil etiş çoralarini köradi.",
+     "PQ-253, Ilova 6-band «j»"
+    ],
+    [
+     "Har çoraklik hududiy «yöl xaritalari»ni (mahalla — tuman — viloyat darajalaridagi manzilli çora-tadbirlarning namunaviy «yöl xaritalari» asosida) işlab çiqadi va ijroga qaratadi; bu işni Muvofiqlaştiriş işçi guruhi taşkil qiladi va nazorat qiladi.",
+     "PQ-1/2026, 6-band «b»"
+    ],
+    [
+     "Tuman (şahar) hokimlarining takliflariga asosan «Ijtimoiy profilaktika haftaligi»ni ötkaziş haqida farmoyiş qabul qiladi; farmoyişda haftalik kunlari hafta hisobida tumanlar va mahallalar kesimida belgilanadi.",
+     "Haftalik Nizomi, 7–8-band"
+    ],
+    [
+     "Öz hokimliklarida haftalik uçun taşkiliy qömita va idoralararo işçi guruh tuzadi.",
+     "Haftalik Nizomi, 9-band"
+    ],
+    [
+     "Viloyat hokimliklari mahallalarda huquqbuzarlik sodir etiş ehtimoli yuqori bölgan şaxslarning ijtimoiy-maişiy muammolarini tuman (şahar) içki işlar organlari xulosalariga asosan tezkorlik bilan hal qiliş uçun şaxsan masʼul.",
+     "Konsepsiya, 8-band «a»"
+    ],
+    [
+     "Hududiy prokurorlar va içki işlar organlari rahbarlarining har çorakda kiritiladigan qöşma takliflariga asosan, mahalliy budjet daromadlarining prognozdan oşirib bajarilgan qismi hisobidan, jinoyatçilikni jilovlaş böyiça kamida 15 nafar örnak körsatgan rahbar va xodimni mehnatga haq tölaş fondining bir baravari miqdorida pul mukofoti bilan rağbatlantiradi.",
+     "PQ-1/2026, 4-band «j»"
+    ],
+    [
+     "«Namunali xavfsiz köça» va «namunali xavfsiz uy» taşkil etiş uçun budjet, budjetdan taşqari va qonunçilikda taqiqlanmagan boşqa mablağlardan maqsadli va manzilli foydalanadi; ularni taşkil qilişga şaxsan javob beradi.",
+     "Talablar, 9–10-band"
+    ]
+   ]
+  },
+  {
+   "g": "Hududiy rahbarlar",
+   "n": "Tuman (şahar) hokimlari",
+   "t": "tuman hokimi şahar hokimi har oy mahalla haftalik taklif farmoyiş grafik kengaş axborot sustkaşlik rağbat sörov nomma-nom biriktiriş",
+   "v": [
+    [
+     "Kriminogen vaziyati oğir mahallalar 2026-yilda tuman (şahar) hokimlari, prokurorlari hamda içki işlar organlari boşliqlari va ularning örinbosarlariga nomma-nom biriktiriladi.",
+     "PQ-1/2026, 3-band «a»"
+    ],
+    [
+     "Har oyda bevosita özlari kamida ikkita kriminogen vaziyati oğir va murakkab mahallaga borib, yoşlar, ayollar va işsizlarga nisbatan belgilangan ijtimoiy profilaktika tadbirlari holatini tanqidiy örganadi hamda manzilli çoralar köradi.",
+     "PQ-1/2026, 4-band «b»"
+    ],
+    [
+     "Mahalla hududida aholining ijtimoiy-maişiy muammolarini hal etiş orqali oldini oliş mumkin bölgan har bir jinoyat böyiça mahalliy hokimliklarning masʼuliyati oşiriladi; ijtimoiy profilaktika subyektlari tadbirlarining samaradorligi yuzasidan qatʼiy sörov tizimi yölga qöyiladi.",
+     "PQ-1/2026, 2-band «v»"
+    ],
+    [
+     "Hududiy prokurorlar va içki işlar organlari rahbarlarining har çorakda kiritgan qöşma takliflariga asosan, mahalliy budjet daromadlarining prognozdan oşirib bajarilgan qismi hisobidan, mahallada jinoyatçilikni jilovlaş böyiça kamida 15 nafar örnak körsatgan rahbar va xodimni mehnatga haq tölaş fondining bir baravari miqdorida pul mukofoti bilan rağbatlantiradi.",
+     "PQ-1/2026, 4-band «j»"
+    ],
+    [
+     "Öz hududini örganib, «Ijtimoiy profilaktika haftaligi»ni bir oyda bir marta ötkaziş haqida takliflar şakllantiradi va Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyat yoki Toşkent şahri hokimiga kiritadi. Taklifda çora-tadbirlarning aniq mexanizmi, muddati, ijroçisi va moliyaviy manbasi körsatiladi.",
+     "Haftalik Nizomi, 6-band"
+    ],
+    [
+     "Haftalik farmoyişining ijrosini taʼminlaşga şaxsan masʼul.",
+     "Haftalik Nizomi, 9-band"
+    ],
+    [
+     "Tarğibot kampaniyalarini aholi soni va joylaşuvidan kelib çiqib beştagaça mahallani birlaştirib, özi tasdiqlagan grafik asosida ötkazadi.",
+     "Haftalik Nizomi, 14-band"
+    ],
+    [
+     "Haftalik yakuni, natijalari va tahlili böyiça Qoraqalpoğiston Respublikasi Jöqorği Kengesi, xalq deputatlari viloyatlar va Toşkent şahri kengaşlariga muhokama uçun axborot taqdim etadi.",
+     "Haftalik Nizomi, 16-band"
+    ],
+    [
+     "Haftalikni taşkillaştirişda sustkaşlikka yöl qöygan mansabdor şaxslarga taʼsir çoralarini qöllaş va sidqidildan yondaşgan taşkilotçilarni rağbatlantiriş böyiça tegişli taşkilotlarga taklif kiritadi.",
+     "Haftalik Nizomi, 17-band"
+    ],
+    [
+     "«Namunali xavfsiz köça» va «namunali xavfsiz uy» taşkil etiş uçun budjet va budjetdan taşqari mablağlardan maqsadli foydalanadi; ularni taşkil qilişga şaxsan javob beradi.",
+     "Talablar, 9–10-band"
+    ]
+   ]
+  },
+  {
+   "g": "Huquq-tartibot idoralari",
+   "n": "Prokurorlar va içki işlar organlari rahbarlari (hududiy)",
+   "t": "prokuror prokuratura içki işlar organi boşliği IIB tuman viloyat örinbosar payşanba profilaktika kuni haftalik sörov xizmat xonasi mahallada murojaat röyxatga oliş hisobdan yaşiriş şaxsiy javobgarlik",
+   "v": [
+    [
+     "Kriminogen vaziyati oğir mahallalar tuman (şahar) prokurorlari hamda içki işlar organlari boşliqlari va ularning örinbosarlariga biriktiriladi.",
+     "PQ-1/2026, 3-band «a»"
+    ],
+    [
+     "Kriminogen vaziyati eng oğir tuman va şaharlar viloyat prokurorlari va içki işlar organlari rahbarlarining birinçi örinbosarlariga biriktiriladi.",
+     "PQ-1/2026, 3-band «g»"
+    ],
+    [
+     "Har çorakda qöşma takliflar kiritadi: mahallada jinoyatçilikni jilovlaş böyiça örnak körsatgan rahbar va xodimlarni pul mukofoti bilan rağbatlantiriş masalasi hokimlarga yuboriladi.",
+     "PQ-1/2026, 4-band «j»"
+    ],
+    [
+     "Har oy yakunida mahallalarda xavfsiz muhit yaratiş böyiça işlar viloyat prokurorlari va içki işlar organlari boşliqlari huzurida tanqidiy muhokama qilinadi.",
+     "PQ-1/2026, 7-band «a»"
+    ],
+    [
+     "Qoraqalpoğiston Respublikasi, viloyatlar va Toşkent şahri prokurorlari hamda içki işlar organlari rahbarlari jinoyat işini qözğatişni asossiz rad etiş, jinoyatlarni hisobdan yaşiriş va qasddan notöğri malakalaş holatlarining oldini olişga qaratilgan tizimli nazoratni taʼminlaydi.",
+     "PQ-1/2026, 8-band «b»"
+    ],
+    [
+     "Tuman (şahar) prokurorlari va içki işlar organlari rahbarlari aholining huquqbuzarlik haqidagi har qanday murojaatini sözsiz röyxatga oladi, qabul qilingan qarorlarning qonuniyligini örganadi va barça jinoiy holatlar böyiça tadbirlar öz vaqtida, qonuniy va tölaqonli bajarilişini taşkil etadi. Bunga şaxsiy javobgarlik yuklangan.",
+     "PQ-1/2026, 8-band «v»"
+    ],
+    [
+     "Mahallalarga viloyat darajasidagi prokuror va içki işlar organi boşliğining örinbosarlari hamda tarmoq va sohaviy xizmat rahbarlari nomma-nom biriktiriladi; haftada uç kun ularning işi şu mahallalarda taşkil etiladi, samaradorlik indikatori yuritiladi va faoliyat har oy baholanadi.",
+     "Konsepsiya, 8-band «a»"
+    ],
+    [
+     "Tuman (şahar) içki işlar organi boşliği va prokurorning xizmat xonasi 2025-yil yakuniga qadar bevosita mahallada taşkil etilib, kundalik iş boşlanişi va yakuni öşa yerda amalga oşiriladi.",
+     "Konsepsiya, 8-band «a»"
+    ],
+    [
+     "Har hafta payşanba — «huquqbuzarliklar profilaktikasi kuni»da mahallalarga biriktirilgan viloyat darajasidagi içki işlar organi masʼul rahbarlari profilaktika katta inspektorlari bilan birga ularning vazifasini bajaradi.",
+     "Konsepsiya, 8-band «a»"
+    ],
+    [
+     "Viloyat va tuman darajasida biriktirilgan masʼul rahbarlar mahallalar uçun tasdiqlangan «yöl xaritalari»ning natijadorligi böyiça joyiga çiqib haftalik sörov ötkazadi. Mahallada sodir etilgan jinoyatlar mahallaga biriktirilgan masʼul tomonidan mahalla aholisi örtasida, hukm çiqqandan söng esa jinoyat sodir qilgan şaxsning yaşaş köçasida (mahallasida) muhokama qilinadi.",
+     "Konsepsiya, 8-band «b»"
+    ]
+   ]
+  },
+  {
+   "g": "Huquq-tartibot idoralari",
+   "n": "Milliy gvardiya hududiy boşqarmalari boşliqlari, viloyat içki işlar organlari rahbarlarining va hokimlarning örinbosarlari",
+   "t": "milliy gvardiya qizil toifa beş yil örinbosar biriktiriş",
+   "v": [
+    [
+     "Beş yildan buyon «qizil» toifada bölayotgan mahallalar ularga nomma-nom biriktiriladi.",
+     "PQ-1/2026, 3-band «b»"
+    ]
+   ]
+  },
+  {
+   "g": "Huquq-tartibot idoralari",
+   "n": "Içki işlar vazirligi",
+   "t": "IIV vazirlik Mening inspektorim mobil ilova E-nizoli oila modul sudlar integratsiya planşet oğzaki murojaat huquq-tartibot maskani tezkor harakatlaniş muddat 2026",
+   "v": [
+    [
+     "2026-yil yakuniga qadar fuqarolarning huquqbuzarliklar töğrisidagi oğzaki murojaatlarini soha va hududidan qatʼi nazar, içki işlar organlari xodimlarining xizmat planşetlari orqali real vaqt rejimida yagona tartibda qabul qiliş va tegişliligi böyiça tezkor munosabat bildiriş amaliyotini yölga qöyadi.",
+     "PQ-1/2026, 9-band «a»"
+    ],
+    [
+     "2026-yil 1-noyabrga qadar fuqarolarning mahalla profilaktika inspektorlari bilan onlayn muloqot qilişi, foto, audio, video va taşviş xabarlarini yuborişi hamda ularning faoliyatiga baho berişi imkonini beruvçi «Mening inspektorim» mobil ilovasini işlab çiqadi va ommalaştiriş çoralarini köradi.",
+     "PQ-1/2026, 9-band «b»"
+    ],
+    [
+     "Manfaatdor vazirlik va idoralar bilan birga 2026-yil 1-mayga qadar nizoli oilalar haqidagi maʼlumotlarni töplaş, tahlil qiliş va monitoring qiliş imkonini beradigan «E-ijtimoiy profilaktika» axborot tizimining «E-nizoli oila» modulini joriy etadi va uni sudlar örtasida töğridan-töğri integratsiya qiliş çoralarini köradi.",
+     "PQ-1/2026, 9-band «v»"
+    ],
+    [
+     "2026-yil 1-iyulga qadar boşqa hududlarning kriminogen vaziyati oğir va murakkab mahallalarida ham mahalla huquq-tartibot maskanlari faoliyatini yölga qöyadi va tezkor harakatlaniş tizimini joriy etiş çoralarini köradi.",
+     "PQ-1/2026, 9-band «g»"
+    ],
+    [
+     "Manfaatdor vazirlik va idoralar bilan birga uç oy muddatda qonunçilik hujjatlariga qarordan kelib çiqadigan özgartiş va qöşimçalar böyiça Vazirlar Mahkamasiga takliflar kiritadi.",
+     "PQ-1/2026, 10-band"
+    ]
+   ]
+  },
+  {
+   "g": "Muvofiqlaştiriş va nazorat",
+   "n": "Boş prokuror va içki işlar vaziri (hamda ularning birinçi örinbosarlari)",
+   "t": "boş prokuror içki işlar vaziri vazir birinçi örinbosar şaxsiy javobgarlik çorak muhokama prezident administratsiyasi hisobdan yaşiriş soxta maʼlumot namunali xavfsiz köça baholaş",
+   "v": [
+    [
+     "Qaror ijrosini samarali taşkil qilişga masʼul va şaxsiy javobgar etib belgilangan.",
+     "PQ-253, 4-band"
+    ],
+    [
+     "Har çorak yakunida mahallalarda xavfsiz muhit yaratiş böyiça işlar ularning huzurida tegişli viloyat va respublika rahbarlari iştirokida tanqidiy muhokama qilinadi; Özbekiston Respublikasi Prezidenti Administratsiyasiga tahliliy axborot hamda masʼullarni rağbatlantiriş yoki intizomiy jazolaş böyiça takliflar kiritiladi.",
+     "PQ-1/2026, 7-band «a»"
+    ],
+    [
+     "Birinçi örinbosarlari jinoyatlarni hisobdan yaşiriş va kundalik hisobotlarga soxta maʼlumotlar kiritiş holatlariga tubdan barham berişga qaratilgan qatʼiy nazorat tizimini yölga qöyadi.",
+     "PQ-1/2026, 8-band «a»"
+    ],
+    [
+     "Boş prokuratura va Içki işlar vazirligining qöşma işçi guruhlari «namunali xavfsiz köça» va «namunali xavfsiz uy»larning talab darajasida ekanini baholab boradi.",
+     "Talablar, 11-band"
+    ],
+    [
+     "Hisobot yili yakunida kriminogen vaziyati murakkab mahallalarda manzilli çora-tadbirlarni keyingi yilda davom ettiriş zarur bölgan mahallalar va ularga biriktirilgan masʼul rahbarlar röyxati tasdiqlaş uçun ularga kiritiladi.",
+     "Konsepsiya, 12-band"
+    ]
+   ]
+  },
+  {
+   "g": "Muvofiqlaştiriş va nazorat",
+   "n": "Respublika idoralararo muvofiqlaştiriş işçi guruhi (Boş prokuratura huzurida)",
+   "t": "muvofiqlaştiriş işçi guruhi ştab nazorat elektron platforma maqsadli körsatkiç yöl xaritasi tanqidiy muhokama lavozimidan ozod davlat mukofoti Mahalla tizimi xodimlari kuni",
+   "v": [
+    [
+     "2026–2027-yillarda har çorakda har bir hudud kesimida xavfsiz muhit yaratiş va huquqbuzarliklarning barvaqt oldini olişning asosiy maqsadli körsatkiçlarini tasdiqlab boradi hamda ularga erişiş holati ustidan nazoratni taʼminlaydi.",
+     "PQ-1/2026, 6-band «a»"
+    ],
+    [
+     "Hokimliklar tomonidan har çoraklik hududiy «yöl xaritalari» işlab çiqilişi va ijroga qaratilişini taşkil qiladi.",
+     "PQ-1/2026, 6-band «b»"
+    ],
+    [
+     "Işlarning natijadorligini, şu jumladan joylarga bevosita çiqib, tizimli baholaydi; hududiy «yöl xaritalari»dagi çora-tadbirlarning izçil, sifatli va öz vaqtida bajarilişini, şu jumladan elektron nazorat platformasi orqali, doimiy qatʼiy nazorat qiladi.",
+     "PQ-1/2026, 6-band «v»"
+    ],
+    [
+     "Har oyda kamida ikkita viloyat kesimida barça masʼul idoralar bilan tanqidiy muhokamalar ötkazilişini hamda masʼuliyatsiz yondaşgan rahbarlarga nisbatan lavozimidan ozod etişgaça bölgan taʼsir çoralari körilişini yölga qöyadi.",
+     "PQ-1/2026, 6-band «g»"
+    ],
+    [
+     "Xavfsiz muhit yaratişga munosib hissa qöşgan masʼul rahbar va xodimlarni har yili Mahalla tizimi xodimlari kuni munosabati bilan davlat mukofotlariga tavsiya qiladi.",
+     "PQ-1/2026, 6-band «d»"
+    ],
+    [
+     "Hududlarga biriktirilgan masʼullar işi ustidan nazorat, şu jumladan joylarga çiqib natijadorlikni baholaş, u va uning hududiy ştablari tomonidan taʼminlanadi.",
+     "PQ-1/2026, 7-band «b»"
+    ],
+    [
+     "Aʼzolari alohida reja-grafik asosida mahallalardagi işlarni, Konsepsiya va «yöl xaritalari»dagi vazifalar ijrosini tanqidiy örganadi, amaliy va uslubiy kömak körsatadi hamda taʼsir çoralari köradi; yil yakunida biriktirilgan masʼullar faoliyati natijadorligini tanqidiy muhokama qiladi.",
+     "Konsepsiya, 10 va 12-band"
+    ]
+   ]
+  },
+  {
+   "g": "Taʼlim va ilmiy taşkilotlar",
+   "n": "Kriminologiya tadqiqot instituti, IIV Akademiyasi, Huquqni muhofaza qiliş akademiyasi, Toşkent davlat yuridik universiteti, Jamoat xavfsizligi universiteti",
+   "t": "taʼlim ilmiy taşkilot kriminologiya akademiya universitet ilmiy xulosa tavsiya natija metodika reyting master-klass tadqiqot mahalla uyuşmasi birinçi rahbar biriktirilgan mahalla",
+   "v": [
+    [
+     "Birinçi rahbarlar «ilmiy xulosa — tavsiya — natija» tamoyili asosida biriktirilgan kriminogen vaziyati murakkab mahallalarda xavfsiz hudud yaratilişi uçun şaxsiy javobgar.",
+     "PQ-253, 3-band «v»"
+    ],
+    [
+     "Uç yildan buyon «qizil» toifada qolayotgan mahallalar huquq-tartibot idoralarining taʼlim va ilmiy taşkilotlariga biriktiriladi.",
+     "PQ-1/2026, 3-band «v»"
+    ],
+    [
+     "Biriktirilgan hududlardagi mahallalarni ilmiy-amaliy va tanqidiy örganib, xulosa va tavsiyalar işlab çiqadi hamda ularni amaliyotga tatbiq etiş natijadorligini taʼminlaydi.",
+     "Konsepsiya, 8-band «z»"
+    ],
+    [
+     "Ilmiy xulosa va tavsiyalar (metodika)ning natijadorligi (mahallalardagi barqarorlik darajasi, «qizil» toifadan çiqişi va boşqalar) böyiça taʼlim muassasalarining samaradorlik reytingi yuritiladi.",
+     "Konsepsiya, 8-band «z»"
+    ],
+    [
+     "«Mahalla yettiligi» ijtimoiy profilaktika obyektlarini aniqlaşda taʼlim muassasalari taqdim etgan alohida metodikadan foydalanadi.",
+     "Konsepsiya, 8-band «b»"
+    ],
+    [
+     "Biriktirilgan taʼlim taşkilotlari rahbarlari (adliya organlari rahbarlari bilan birga) «mahalla yettiligi» vakillarining kasbiy mahoratini oşiriş uçun amaliy mahorat darslari (master-klass) ötkazadi.",
+     "Konsepsiya, 8-band «v»"
+    ],
+    [
+     "Kriminologiya tadqiqot instituti Özbekiston mahallalari uyuşmasi mablağlari hisobidan malakali xodimlar va kriminolog olimlarni jalb qilib, mahallalar kesimida maqsadli ilmiy-amaliy tadqiqotlar ötkazadi.",
+     "Konsepsiya, 8-band «v»"
+    ]
+   ]
+  },
+  {
+   "g": "Sohaviy idoralar va jamoatçilik",
+   "n": "Viloyat oila va xotin-qizlar, soğliqni saqlaş va adliya boşqarmalari",
+   "t": "oila xotin-qizlar qömitasi soğliqni saqlaş adliya boşqarma huquqiy maslahat nizoli oilalar sudlar seminar-trening ayollar jinoyatçiligi giyohvand spirtli içimlik",
+   "v": [
+    [
+     "Ayollar jinoyatçiligi, spirtli içimlik va giyohvandlikka ruju qöygan şaxslar jinoyatçiligi hamda nizoli oilalar salmoği eng yuqori bölgan mahallalar tegişinça viloyat oila va xotin-qizlar, soğliqni saqlaş hamda adliya boşqarmalari boşliqlariga biriktiriladi.",
+     "PQ-1/2026, 3-band «d»"
+    ],
+    [
+     "Adliya organlari fuqarolik va jinoyat işlari böyiça sudlarda nizolaşayotgan oilalarga huquqiy maslahatlar berib boradi.",
+     "Konsepsiya, 8-band «v»"
+    ],
+    [
+     "Adliya, sud va boşqa huquqni muhofaza qiluvçi organlar haftalik yakunini sarhisob qilib, «mahalla yettiligi» uçun ijtimoiy profilaktika böyiça qisqa muddatli seminar-treninglar ötkazadi.",
+     "Haftalik Nizomi, 15-band"
+    ]
+   ]
+  },
+  {
+   "g": "Sohaviy idoralar va jamoatçilik",
+   "n": "Haftalikka jalb qilinadigan idora va taşkilotlar",
+   "t": "haftalik jalb idora taşkilot adliya soğliqni saqlaş Inson markazi içki işlar prokuratura maktab taʼlimi iqtisodiyot moliya Yoşlar işlari agentligi oila xotin-qizlar banklar tadbirkorlik subyektlari",
+   "v": [
+    [
+     "Qoraqalpoğiston Respublikasi, viloyat va tuman (şahar) darajasidagi adliya idoralari, soğliqni saqlaş bölimlari, «Inson» ijtimoiy xizmatlar markazlari, içki işlar bölimlari, prokuratura organlari, maktabgaça va maktab taʼlimi bölimlari, iqtisodiyot va moliya bölimlari, Yoşlar işlari agentligining hududiy bölinmalari, oila va xotin-qizlar bilan işlaş bölinmalari va banklarning masʼullari «Ijtimoiy profilaktika haftaligi»ga jalb qilinadi. Zarurat bölsa, boşqa davlat va nodavlat taşkilotlarning masʼullari ham jalb etilişi mumkin.",
+     "Haftalik Nizomi, 12-band"
+    ],
+    [
+     "Mablağ bilan boğliq masalalarni hal etiş uçun tegişli taşkilotlar va banklar jalb qilinadi.",
+     "Haftalik Nizomi, 13-band «v»"
+    ],
+    [
+     "Işsizlarni işga joylaştiriş uçun hududdagi tadbirkorlik subyektlari jalb qilinadi.",
+     "Haftalik Nizomi, 13-band «g»"
+    ]
+   ]
+  },
+  {
+   "g": "Sohaviy idoralar va jamoatçilik",
+   "n": "Xalq deputatlari kengaşlari",
+   "t": "xalq deputatlari kengaş tuman şahar hisobot eşitiş baho asl omillar xulosa taklif haftalik axborot",
+   "v": [
+    [
+     "Tuman (şahar) xalq deputatlari har oyda joyiga çiqib, mahallalarga biriktirilgan masʼul rahbarlarning jinoyatçilikning oldini oliş va kriminogen vaziyatni yaxşilaş böyiça hisobotini eşitadi, faoliyatiga baho beradi va amaliy jihatdan kömaklaşadi.",
+     "Konsepsiya, 8-band «b»"
+    ],
+    [
+     "Tuman (şahar) xalq deputatlari mahallada sodir etilgan jinoyatlarning asl omillari «mahalla yettiligi» faoliyatiga yoki boşqa davlat organlari mutasaddilarining faoliyatiga taalluqliligi böyiça xulosalar tayyorlaydi va taʼsir çoralari töğrisida taklif kiritadi.",
+     "Konsepsiya, 8-band «b»"
+    ],
+    [
+     "Qoraqalpoğiston Respublikasi Jöqorği Kengesi, xalq deputatlari viloyatlar va Toşkent şahri kengaşlari haftalik yakuni, natijalari va tahlili böyiça hokimlar taqdim etgan axborotni muhokama qiladi.",
+     "Haftalik Nizomi, 16-band"
+    ]
+   ]
+  },
+  {
+   "g": "Sohaviy idoralar va jamoatçilik",
+   "n": "Hududiy madaniyat bölimlari va hokimliklarning jamoatçilik bilan işlaş xizmatlari",
+   "t": "madaniyat bölimi tarğibot kampaniya jamoatçilik bilan işlaş xizmati ommaviy axborot vositalari ijtimoiy tarmoq yoritiş soğlom turmuş tarzi huquqiy ong",
+   "v": [
+    [
+     "Hududiy madaniyat bölimlari har oyda mahallalarda aholining huquqiy ongi va madaniyatini oşiriş, huquqbuzarlikka murosasiz munosabat, halol mehnat va soğlom turmuş tarzini tarğib qiliş hamda madaniy hordiq çiqarişga qaratilgan tarğibot kampaniyalarini ötkazadi.",
+     "Konsepsiya, 8-band «j»"
+    ],
+    [
+     "Mahalliy hokimliklarning jamoatçilik bilan işlaşga masʼul xizmatlari «Ijtimoiy profilaktika haftaligi» doirasida amalga oşirilgan işlarni ommaviy axborot vositalari (şu jumladan, ijtimoiy tarmoqlar)da keng yoritib boradi; bunga şaxsiy masʼuliyat yuklangan.",
+     "Haftalik Nizomi, 18-band"
+    ]
+   ]
+  },
+  {
+   "g": "Sohaviy idoralar va jamoatçilik",
+   "n": "Idora, taşkilot, bank, savdo va bozor majmualari rahbarlari; xöjalik yurituvçi subyektlar",
+   "t": "bank savdo bozor majmua metro bekat avtoturargoh qöriqlaş majburiy kuzatuv kamerasi yoritiş çiroq xöjalik yurituvçi subyekt şaxsiy javobgarlik mol-mulk",
+   "v": [
+    [
+     "Mahalla hududidagi davlat va nodavlat idora va taşkilotlar, banklar, savdo va bozor majmualari atrofida, metroning gavjum bekatlari va avtoturargohlarda jinoyatdan jabrlaniş ehtimolining oldini oliş böyiça taşkilot va idoralarning masʼul rahbarlariga şaxsiy javobgarlik belgilanadi.",
+     "Konsepsiya, 8-band «d»"
+    ],
+    [
+     "Bozorlar, savdo markazlari, avtoşohbekatlar, metroning gavjum bekatlari, istirohat boğlari, restoran, kafe, bar va boşqa köngiloçar maskanlar hamda böş turgan xonadonlar uçun qöriqlaş xizmatidan foydalaniş majburiy qilib belgilanadi.",
+     "Konsepsiya, 8-band «g»"
+    ],
+    [
+     "Xöjalik yurituvçi subyektlar öz hududiga kuzatuv kameralari va yoritiş çiroqlarini örnatadi.",
+     "Talablar, 5-band"
+    ]
+   ]
+  },
+  {
+   "g": "Mahalla darajasi",
+   "n": "«Mahalla yettiligi»",
+   "t": "mahalla yettiligi obyekt aniqlaş nomma-nom taqsimlaş har uç kunda xabar oliş biometrik identifikatsiya mahalla tarğibotçisi nizoli oilalar haftalik xulosa",
+   "v": [
+    [
+     "Profilaktika katta inspektori boşçiligida, taʼlim muassasalari taqdim etgan alohida metodika asosida ijtimoiy profilaktika obyektlariga aniqlik kiritadi.",
+     "Konsepsiya, 8-band «b»"
+    ],
+    [
+     "Huquqbuzarliklar sodir böliş ehtimoli yuqori joylar hamda huquqbuzarlik sodir qiliş yoki jinoyat qurboniga aylaniş ehtimoli yuqori şaxslar böyiça aʼzolari nomma-nom taqsimlanadi (javobgarlik hududi va şaxslar biriktiriladi).",
+     "Konsepsiya, 8-band «b»"
+    ],
+    [
+     "Ijtimoiy profilaktika obyektlari, ayniqsa oila-turmuş doirasida huquqbuzarlik sodir etuvçi şaxslar (janjalkaş va nizoli oilalar) holidan majburiy ravişda kamida har uç kunda xabar oladi.",
+     "Konsepsiya, 8-band «v»"
+    ],
+    [
+     "Tajriba tariqasida elektron planşetlari orqali ijtimoiy profilaktika obyektlarini biometrik identifikatsiya qiliş amaliyoti yölga qöyiladi.",
+     "Konsepsiya, 8-band «v»"
+    ],
+    [
+     "Fuqarolar örtasida tarğibot-taşviqot işlarini olib boruvçi «mahalla tarğibotçisi» jamoatçilik guruhlarini taşkil etadi.",
+     "Konsepsiya, 8-band «j»"
+    ],
+    [
+     "Haftalik davomida mahallalardagi ijtimoiy profilaktika obyektlarini aniqlaydi, ularga ijtimoiy profilaktika tadbirlarini ötkaziş uçun xulosalar şakllantiradi va ijroga yönaltiradi.",
+     "Haftalik Nizomi, 13-band «k»"
+    ]
+   ]
+  },
+  {
+   "g": "Mahalla darajasi",
+   "n": "Mahalla raisi, xotin-qizlar faoli va yoşlar yetakçilari",
+   "t": "mahalla raisi xotin-qizlar faoli yoşlar yetakçisi KPI qöşimça haq samaradorlik körsatkiçi jamğarma mablağ namunali xavfsiz köça şaxsan javob",
+   "v": [
+    [
+     "Ijtimoiy profilaktika tadbirlarining natijadorligi böyiça samaradorlik körsatkiçlari (KPI) asosida mahalla raisi, xotin-qizlar faoli va yoşlar yetakçilariga qöşimça haq tölaş amaliyoti yölga qöyiladi.",
+     "Konsepsiya, 8-band «b»"
+    ],
+    [
+     "Mahalla raisiga «namunali xavfsiz köça» va «namunali xavfsiz uy» taşkil etiş uçun mahalla jamğarmasi mablağlaridan foydalanişga ruxsat beriladi; biriktirilgan masʼullar, tuman va viloyat hokimlari bilan birga ularni taşkil qilişga şaxsan javob beradi.",
+     "Talablar, 9–10-band"
+    ]
+   ]
+  },
+  {
+   "g": "Mahalla darajasi",
+   "n": "Profilaktika (katta) inspektori",
+   "t": "profilaktika inspektori katta inspektor ştat patrul-post naryad tezkor xodim ustama maxsus qizil toifadan çiqariş xizmat planşet vakant lavozim tajriba",
+   "v": [
+    [
+     "Kriminogen vaziyati murakkab mahallalarda kamida 2 nafar, vaziyatdan kelib çiqib 3 nafargaça profilaktika inspektori (şundan bittasi katta inspektor) ştati taşkil etiladi; kamida 2 nafardan iborat patrul-post xizmati naryadlari xizmati yölga qöyiladi va tezkor xodim biriktiriladi.",
+     "Konsepsiya, 8-band «a»"
+    ],
+    [
+     "Profilaktika katta inspektori lavozimlarida profilaktika sohasida köp yillik amaliy iş tajribasiga ega xodimlar xizmat ötaşi yölga qöyiladi.",
+     "Konsepsiya, 8-band «a»"
+    ],
+    [
+     "Mahallalarda xizmat ötayotgan profilaktika (katta) inspektorlariga huquqbuzarliklar profilaktikasi tizimini rivojlantiriş jamğarmalari hisobidan mehnatga haq tölaşning eng kam miqdorining ikki baravari miqdorida maxsus ustama tölanadi; mahalla yil yakuni bilan «qizil» toifadan çiqarilsa, bir yil davomida bir baravar miqdorida qöşimça ustama haq tölanadi.",
+     "Konsepsiya, 8-band «j»"
+    ],
+    [
+     "Videokuzatuv kameralari profilaktika inspektorining xizmat planşetiga integratsiya qilinadi; profilaktika (katta) inspektori lavozimi malakali xodimlar bilan töliq jamlanadi, «mahalla yettiligi» tarkibida vakant lavozim bölmaydi.",
+     "Talablar, 5–6-band"
+    ]
+   ]
+  },
+  {
+   "g": "Barça masʼul rahbarlar",
+   "n": "Barça masʼul idoralar, muassasalar va biriktirilgan masʼul rahbarlar",
+   "t": "masʼul rahbar şaxsiy javobgarlik yöl xaritasi çoraklik manzilli kriminogen vaziyat sunʼiy intellekt elektron nazorat monitoring bir yil ijtimoiy moslaştiriş dasturi yakun javobgarlik mansabdor",
+   "v": [
+    [
+     "Har bir mahallada kriminogen vaziyatga salbiy taʼsir etuvçi omillar bilan işlaşning har çoraklik manzilli çora-tadbirlarini belgilaydi; ularning mahalla — tuman — viloyat darajasida ijrosi uçun bevosita masʼul rahbarlarni biriktiradi va zimmalariga aniq javobgarlikni yuklaydi.",
+     "PQ-1/2026, 2-band «b»"
+    ],
+    [
+     "Jamoat joylarda huquqbuzarliklarning barvaqt oldini olişda zamonaviy axborot-kommunikatsiya va sunʼiy intellekt texnologiyalarini, şuningdek, körilayotgan çoralar samaradorligi ustidan elektron nazorat tizimini keng joriy etadi.",
+     "PQ-1/2026, 2-band «d»"
+    ],
+    [
+     "Biriktirilgan masʼul rahbarlar va muassasalarga öz hududlarida huquqbuzarliklarning barvaqt profilaktikasini taşkil etiş namunasini yaratiş, hududiy «yöl xaritalari»dagi çora-tadbirlarning tölaqonli bajarilişini taʼminlaş va ijtimoiy profilaktika tizimini samarali yölga qöyiş böyiça qatʼiy şaxsiy javobgarlik yuklanadi.",
+     "PQ-1/2026, 4-band «a»"
+    ],
+    [
+     "Ijtimoiy moslaştiriş dasturi yakunlangandan söng ijtimoiy profilaktika obyektlarining turmuş tarzi bir yil davomida monitoring qilib boriladi.",
+     "PQ-1/2026, 4-band «g»"
+    ],
+    [
+     "Konsepsiya ijrosi uçun şaxsan masʼul: Boş prokuror va içki işlar vazirining birinçi örinbosarlari, hududiy içki işlar organlari boşliqlari va prokurorlar, taʼlim taşkilotlari rahbarlari, Qoraqalpoğiston Respublikasi Vazirlar Kengaşi Raisi, viloyat va tuman (şahar) hokimlari.",
+     "Konsepsiya, 4-band"
+    ],
+    [
+     "Davlat hokimiyati va boşqaruvi organlari mansabdor şaxslari murakkab mahallalarda jinoyatçilikni jilovlaş böyiça zarur çora-tadbirlarni belgilamagani va ularning öz vaqtida amalga oşirilişini taʼminlamagani uçun qonun hujjatlariga muvofiq javobgarlikka tortiladi.",
+     "Konsepsiya, 11-band"
+    ]
+   ]
   }
  ]
 };
@@ -2161,7 +3251,7 @@ function initHJ(){ HJ={}; (D.hujjatlar||[]).forEach(function(h){HJ[h.id]=h;}); }
 function stCls(s){ var x=N(s||""); if(x==="kuchda") return "st-kuchda"; if(x==="kutilmoqda"||x==="mavjud emas"||x==="normativ emas") return "st-kut"; return "st-yoq"; }
 function bandNom(h,k){
  if(!k) return "";
- return /modda/.test(k)? k : (k+t("-band"));
+ return (/modda/.test(k)||!/^[0-9]/.test(k))? t(k) : (k+t("-band"));
 }
 function asosHTML(list){
  if(!list||!list.length) return '<div class="asos"><div class="asos-h">'+t("Huquqiy asos")+
@@ -2191,7 +3281,7 @@ function hl(s,q){
  }
  return out;
 }
-const TABS=[["sj","Savol-javob"],["kim","Kim nima qiladi"],["toi","Bu şaxs kimga"],["jar","Jarayon va muddatlar"],["oyn","Tizim oynalari"],["atm","Atamalar"],["nrm","Normativ baza"],["jvz","Javobsiz savollar"]];
+const TABS=[["sj","Savol-javob"],["kim","Kim nima qiladi"],["vaz","Masʼul rahbarlar"],["toi","Bu şaxs kimga"],["jar","Jarayon va muddatlar"],["oyn","Tizim oynalari"],["atm","Atamalar"],["nrm","Normativ baza"],["jvz","Javobsiz savollar"]];
 
 function renderChrome(){
  document.getElementById("h1").innerHTML=t(D.meta.sarlavha)+"<small>"+t("IIV Akademiyasining Içki işlar organlari faoliyatini uslubiy taʼminlaş markazi")+"</small><div class='stamp'>"+t("Normativ baza holati: ")+E(D.baza.holat_sana)+"</div>";
@@ -2207,6 +3297,7 @@ function renderChrome(){
  document.getElementById("thm").textContent=T(thmLbl());
  document.getElementById("q").placeholder=T("Savolingizni yozing...");
  document.getElementById("qt").placeholder=T("Toifani yozing: işsiz, nizoli oila, keksa...");
+ document.getElementById("qv").placeholder=T("Kim masʼul? Masalan: hokim, prokuror, haftalik...");
  document.getElementById("hint").textContent=T("Savolingizni t\u00f6liq jumla bilan yozing \u2014 masalan \u00abspirtli i\u00e7imlikka ruju q\u00f6ygan \u015faxs kimga biriktiriladi\u00bb. Qidiruv xato yozilgan s\u00f6zni ham tuşunadi. Tayyor r\u00f6yxatlar yuqoridagi b\u00f6limlarda.");
  document.getElementById("inst").innerHTML='<summary>'+t("Yordamçini ilovaga aylantiriş — telefon va kompyuter uçun")+'</summary>'+
   '<h4>'+t("Android telefonda")+'</h4><ol><li>'+t("Faylni Chrome brauzerida oçing.")+'</li><li>'+
@@ -2302,7 +3393,7 @@ function qaHTML(it,idx,q){
    it.s.map((x,i)=>'<div class="st"><span class="nn">'+(i+1)+'</span><span>'+hl(x,q)+'</span></div>').join("")+'</div>';
  }
  b+=asosHTML(it.asos);
- b+='<div><span class="src">'+t("Qöllanma, ")+E(it.p)+t("-bet")+'</span></div>';
+ b+=(it.p&&it.p!=="-")?'<div><span class="src">'+t("Qöllanma, ")+E(it.p)+t("-bet")+'</span></div>':'<div><span class="src">'+t("Qöllanmada körsatilmagan — manba yuqoridagi hujjat")+'</span></div>';
  return '<div class="qa'+(open?" open":"")+'" id="'+id+'"><button class="qh"><span class="pl">'+(open?"−":"+")+
   '</span><span>'+hl(it.q,q)+'</span></button><div class="qb">'+b+'</div></div>';
 }
@@ -2327,7 +3418,7 @@ function toifaHTML(x,idx,q){
   '</span><span>'+hl(x.n,q)+'</span></button><div class="qb">'+bd+'</div></div>';
 }
 function findAll(qt,r){
- var qw=weights(qt), sv=[],tf=[],jz=[];
+ var qw=weights(qt), sv=[],tf=[],jz=[],vz=[];
  D.savollar.forEach(function(it,i){
   if(!rolOk(it,r)) return;
   var s=scoreIt(qt,qw,it.q+" "+it.t+" "+it.g,it.a+" "+(it.s||[]).join(" "));
@@ -2337,15 +3428,19 @@ function findAll(qt,r){
   var s=scoreIt(qt,qw,x.n,x.m+" "+x.v+" "+(x.mk||""));
   if(s>0) tf.push([s,x,i]);
  });
+ (D.vazifalar||[]).forEach(function(x,i){
+  var s=scoreIt(qt,qw,x.n+" "+x.t+" "+x.g,x.v.map(function(a){return a[0]+" "+a[1];}).join(" "));
+  if(s>0) vz.push([s,x,i]);
+ });
  D.javobsiz.forEach(function(x,i){
   var s=scoreIt(qt,qw,x.q,x.i+" "+x.y);
   if(s>0) jz.push([s,x,i]);
  });
  var by=function(a,b){return b[0]-a[0];};
- sv.sort(by); tf.sort(by); jz.sort(by);
- var best=Math.max(sv.length?sv[0][0]:0, tf.length?tf[0][0]:0, jz.length?jz[0][0]:0);
+ sv.sort(by); tf.sort(by); jz.sort(by); vz.sort(by);
+ var best=Math.max(sv.length?sv[0][0]:0, tf.length?tf[0][0]:0, jz.length?jz[0][0]:0, vz.length?vz[0][0]:0);
  var cut=function(arr){return arr.filter(function(p){return p[0]>=best*.55;}).slice(0,12);};
- return {sv:cut(sv),tf:cut(tf),jz:cut(jz)};
+ return {sv:cut(sv),tf:cut(tf),jz:cut(jz),vz:cut(vz).slice(0,6)};
 }
 function renderSJ(){
  var q=document.getElementById("q").value.trim();
@@ -2364,12 +3459,12 @@ function renderSJ(){
   }).join("");
   return;
  }
- var res=findAll(qt,rol), sv=res.sv, tf=res.tf, jz=res.jz;
+ var res=findAll(qt,rol), sv=res.sv, tf=res.tf, jz=res.jz, vz=res.vz;
 
- var n=sv.length+tf.length+jz.length;
+ var n=sv.length+tf.length+jz.length+vz.length;
  if(!n){
   var alt=(rol!=="*")?findAll(qt,"*"):null;
-  if(alt&&(alt.sv.length+alt.tf.length+alt.jz.length)){
+  if(alt&&(alt.sv.length+alt.tf.length+alt.jz.length+alt.vz.length)){
    var rr={}; alt.sv.forEach(function(x){ (x[1].r||[]).forEach(function(nm){ rr[nm]=1; }); });
    var nms=Object.keys(rr);
    out.innerHTML='<div class="empty">'+t("Bu savolga javob bor, lekin u sizning rolingizga tegi\u015fli emas.")+' '+
@@ -2386,8 +3481,46 @@ function renderSJ(){
  html='<p class="lead">'+n+t(" ta javob topildi, eng mos keladigani birinçi")+'</p>';
  if(sv.length) html+='<h2>'+t("Javoblar")+'</h2>'+sv.map(function(p){return qaHTML(p[1],p[2],q);}).join("");
  if(tf.length) html+='<h2>'+t("Toifa b\u00f6yi\u00e7a mas\u02BCul")+'</h2>'+tf.map(function(p){return toifaHTML(p[1],p[2],q);}).join("");
+ if(vz.length) html+='<h2>'+t("Mas\u02BCul rahbarlarning vazifalari")+'</h2>'+vz.map(function(p){return vazAcc(p[1],p[2],q);}).join("");
  if(jz.length) html+='<h2>'+t("Q\u00f6llanmada javobi y\u00f6q")+'</h2>'+jz.map(function(p){return jvzHTML(p[1],p[2],q);}).join("");
  out.innerHTML=html;
+}
+function vazLis(x,q){
+ return x.v.map(function(a){return '<li>'+hl(a[0],q)+' <span class="vsrc">'+t(a[1])+'</span></li>';}).join("");
+}
+function vazAcc(x,idx,q){
+ var id="vz"+idx, open=openSet.has(id);
+ return '<div class="qa'+(open?" open":"")+'" id="'+id+'"><button class="qh"><span class="pl">'+(open?"−":"+")+
+  '</span><span>'+hl(x.n,q)+'</span></button><div class="qb"><div class="lbl">'+t(x.g)+'</div><ul class="vl">'+vazLis(x,q)+'</ul>'+
+  '<div><button class="tgb alt" data-goto="nrm">'+t("Hujjat matni: Normativ baza")+'</button></div></div></div>';
+}
+function vazMatch(x,q){
+ if(!q) return true;
+ var hay=N([x.n,x.g,x.t,x.v.map(function(a){return a[0]+" "+a[1];}).join(" ")].join(" "));
+ return N(q).split(/\s+/).filter(Boolean).every(function(w){return hay.indexOf(w)>=0;});
+}
+function renderVaz(){
+ var q=document.getElementById("qv").value.trim();
+ var out=document.getElementById("vazout");
+ var hs=(D.vazifalar||[]).filter(function(x){return vazMatch(x,q);});
+ var head='<p class="lead">'+t("Mahallalarda xavfsiz muhit yaratishda kimga qanday vazifa yuklangani. Har bir vazifa yonida manba band körsatilgan: ")+
+  '<b>PQ-1/2026</b> — '+t("Prezidentning 2026-yil 5-yanvardagi PQ-1-son qarori, ")+
+  '<b>'+t("Haftalik Nizomi")+'</b> — '+t("shu qarorning ilovasi, ")+
+  '<b>PQ-253</b> — '+t("2025-yil 18-avgustdagi PQ-253-son qaror, ")+
+  '<b>'+t("Konsepsiya")+'</b> '+t("va ")+'<b>'+t("Talablar")+'</b> — '+t("PQ-253 bilan PQ-1 (2025) qaroriga kiritilgan 5- va 8-ilovalar. ")+
+  t("Konsepsiya va Talablar kriminogen vaziyati murakkab («qizil» toifadagi) mahallalarga taalluqli. Muddatlar qaror matnidagi muddatlardir; ularning bajarilgani bu yerda tekşirilmagan.")+
+  ' <button class="tgb alt" data-goto="nrm">'+t("Hujjat matni: Normativ baza")+'</button></p>';
+ if(!hs.length){out.innerHTML=head+'<div class="empty">'+t("Topilmadi. Boşqa söz bilan yozib körin: hokim, prokuror, haftalik, namunali köça...")+'</div>';return;}
+ var grps=[];
+ hs.forEach(function(x){
+  var g=null; for(var k=0;k<grps.length;k++){ if(grps[k][0]===x.g){g=grps[k];break;} }
+  if(!g){g=[x.g,[]];grps.push(g);} g[1].push(x);
+ });
+ out.innerHTML=head+grps.map(function(g){
+  return '<h2>'+t(g[0])+'</h2>'+g[1].map(function(x){
+   return '<div class="card"><h3>'+hl(x.n,q)+'</h3><ul class="vl">'+vazLis(x,q)+'</ul></div>';
+  }).join("");
+ }).join("");
 }
 function renderKim(){
  document.getElementById("kimout").innerHTML='<p class="lead">'+
@@ -2537,9 +3670,11 @@ function renderJList(){
   E(x.q)+'</span><button data-del="'+i+'" title="Öçiriş">×</button></div>').join(""):
   '<p style="font-size:.88rem;color:var(--mut);padding-top:9px">'+t("Jurnal hozirça böş.")+'</p>';
 }
-function renderAll(){initHJ();renderChrome();renderSJ();renderKim();renderToi();renderJar();renderOyn();renderAtm();renderNrm();renderJvz();}
+function renderAll(){initHJ();renderChrome();renderSJ();renderKim();renderVaz();renderToi();renderJar();renderOyn();renderAtm();renderNrm();renderJvz();}
 
 document.addEventListener("click",e=>{
+ const gt=e.target.closest("[data-goto]");
+ if(gt){goTab(gt.dataset.goto);try{history.replaceState(null,"","#"+gt.dataset.goto)}catch(x){}window.scrollTo(0,0);return;}
  const tb=e.target.closest(".tab");
  if(tb){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));tb.classList.add("on");
   document.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));
@@ -2598,10 +3733,12 @@ function applyHash(){
  goTab(id);
  if(q&&id==="sj"){document.getElementById("q").value=q;renderSJ();}
  if(q&&id==="toi"){document.getElementById("qt").value=q;renderToi();}
+ if(q&&id==="vaz"){document.getElementById("qv").value=q;renderVaz();}
 }
 window.addEventListener("hashchange",applyHash);
 document.getElementById("q").addEventListener("input",renderSJ);
 document.getElementById("qt").addEventListener("input",renderToi);
+document.getElementById("qv").addEventListener("input",renderVaz);
 document.getElementById("qn").addEventListener("input",renderNrm);
 renderAll();
 badgeJur();
