@@ -133,6 +133,9 @@ nav{background:var(--navbg);position:sticky;top:0;z-index:30;box-shadow:0 1px 0 
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--tabink);padding:11px 9px;font-size:.81rem;cursor:pointer;white-space:nowrap;font-family:var(--sans)}
+.src,.vsrc,.asos-s,.lbl,.mud{font-size:max(.8rem,12.5px)}.bdg{font-size:max(.74rem,11.5px)}
+@media(min-width:720px){.tabs{flex-wrap:wrap;overflow-x:visible;justify-content:center}}
+@media(max-width:719px){.tabs{padding-right:30px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}
 .tab:hover{color:var(--tabon)}
 .tab.on{color:var(--tabon);border-bottom-color:var(--tabacc);background:var(--tabonbg);box-shadow:var(--tabglow)}
 
@@ -142,6 +145,23 @@ nav{background:var(--navbg);position:sticky;top:0;z-index:30;box-shadow:0 1px 0 
 .srch{position:sticky;top:42px;z-index:20;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
 input[type=text],input[type=search],textarea{width:100%;font-family:var(--sans);font-size:1rem;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surf);color:var(--ink)}
 input::placeholder,textarea::placeholder{color:var(--mut)}
+input[type=date],input.mhd,select{font-family:var(--sans);font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surf);color:var(--ink);max-width:100%}
+input[type=date]:focus,input.mhd:focus,select:focus{outline:2px solid var(--navy);outline-offset:-1px;border-color:var(--navy)}
+.tr-opt{display:block;width:100%;text-align:left;font-family:var(--sans);font-size:.95rem;line-height:1.45;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);cursor:pointer}
+.tr-opt:hover{border-color:var(--navy)}
+.tr-opt.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.tr-opt.bad{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset}
+.tr-opt[disabled]{cursor:default;opacity:.92}
+.tr-bar{height:6px;border-radius:4px;background:var(--soft);margin:4px 0 14px;overflow:hidden}
+.tr-bar i{display:block;height:100%;background:var(--navy)}
+.tr-res{font-family:var(--ser);font-size:2rem;font-weight:600;color:var(--acc)}
+.mh-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}
+.mh-row label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;color:var(--mut);font-weight:600}
+.mh-last{border:1px solid var(--acc);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(255,170,40,.07)}
+.mh-last .kim{color:var(--acc)}
+.mhd{width:9.5em}.mhd.bad{border-color:#e5484d;outline:2px solid #e5484d}
+.mh-date{font-family:var(--ser);font-size:1.12rem;font-weight:600;color:var(--acc);margin-top:7px}
+.mh-date small{font-family:var(--sans);font-weight:400;font-size:.78rem;color:var(--mut);margin-left:6px}
 input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:-1px;border-color:var(--navy);box-shadow:var(--cardglow)}
 .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
 .chip{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:.76rem;cursor:pointer;color:var(--mut);font-family:var(--sans)}
@@ -374,6 +394,8 @@ try{var _t=localStorage.getItem("eprof_thm");document.documentElement.setAttribu
   <div id="toiout"></div>
  </section>
  <section class="panel" id="p-jar"><div id="jarout"></div></section>
+ <section class="panel" id="p-mh"><div id="mhout"></div></section>
+ <section class="panel" id="p-tr"><div id="trout"></div></section>
  <section class="panel" id="p-oyn"><div id="oynout"></div></section>
  <section class="panel" id="p-atm"><div id="atmout"></div></section>
  <section class="panel" id="p-nrm">
@@ -391,8 +413,8 @@ try{var _t=localStorage.getItem("eprof_thm");document.documentElement.setAttribu
 const D = {
  "meta": {
   "sarlavha": "E-ijtimoiy profilaktika: interaktiv yordamçi",
-  "manba": "E-ijtimoiy profilaktika axborot tizimidan foydalanish tartibi: amaliy qo'llanma. B.A. Tillaxodjayev, Sh.Z. Narziyev, A.I. Isaqov, R.X. Maxamadov, M.G'. Murodov, X.Z. Muxammadjonov. Toshkent: O'zbekiston Respublikasi IIV Akademiyasi, 2026. 38 bet",
-  "izoh": "Bu yordamçi qöllanmaning örnini bosmaydi. Har bir javob ostida qöllanmaning aynan qaysi betidan olingani körsatilgan. Javob topilmasa, savolni jurnalga yozib qoldiring.",
+  "manba": "Vazirlar Mahkamasining 2025-yil 1-dekabrdagi 754-son qarori (2-ilova, Nizom) va «Normativ baza» bölimida keltirilgan boşqa hujjatlar. Metodik yönaliş va tizim oynalari tavsifi uçun IIV Akademiyasining 2026-yilda naşr etilgan «E-ijtimoiy profilaktika axborot tizimidan foydalaniş tartibi: amaliy qöllanma»si mualliflariga minnatdorçilik bildiramiz.",
+  "izoh": "Bu yordamçi huquqiy hujjatlarning örnini bosmaydi. Har bir javob ostida tegişli nizom, qaror yoki farmon bandi körsatilgan: avval huquqiy asosni tekşiring. Javob topilmasa, savolni jurnalga yozib qoldiring.",
   "havola": "https://mydevs.uz/auth/login/with_email"
  },
  "atamalar": [
@@ -1180,7 +1202,7 @@ const D = {
   {
    "g": "Xulosa",
    "q": "Nega mening xulosam rad etildi?",
-   "a": "Qöllanmada rad etişning ikki asosi körsatilgan: xulosa taqdim etilmagan yoki xulosada birlamçi maʼlumotlar aks ettirilmagan. Rad etilganda subyekt aniqlangan kamçiliklarni xulosada körsatib, hujjatlarni tizim orqali profilaktika inspektoriga qaytaradi.",
+   "a": "Nizomning 12-bandiga köra rad etişning ikki asosi bor: xulosa taqdim etilmagan yoki xulosada birlamçi maʼlumotlar aks ettirilmagan. Rad etilganda subyekt aniqlangan kamçiliklarni xulosada körsatib, hujjatlarni tizim orqali profilaktika inspektoriga qaytaradi.",
    "s": [
     "Rad etiş töğrisidagi xulosani tizimda oçib, körsatilgan kamçiliklarni öqing.",
     "Kamçiliklarni bartaraf etiş uçun beş iş kuni muddat beriladi.",
@@ -1203,7 +1225,7 @@ const D = {
    "a": "Uç iş kuni içida. Profilaktika inspektori tizim orqali yuborgan obyektlar töğrisidagi maʼlumotlarni subyektlar uç iş kuni içida örganib çiqadi.",
    "s": [],
    "p": "12",
-   "t": "uç iş kuni muddat organiş xulosa 3 kun 3 iş kuni uç",
+   "t": "uç iş kuni muddat organiş xulosa 3 kun 3 iş kuni uç kunda köriladi körib çiqadi muddat nechta kun",
    "r": [],
    "asos": [
     "nizom:10"
@@ -1215,7 +1237,7 @@ const D = {
    "a": "Uç iş kuni içida. Amalga oşiriş töğrisida qaror qabul qilgan subyekt uç iş kuni içida tizim orqali özining ijtimoiy moslaştiriş dasturini işlab çiqadi.",
    "s": [],
    "p": "13",
-   "t": "uç iş kuni dastur işlab çiqiş qabul 3 kun 3 iş kuni uç dastur",
+   "t": "uç iş kuni dastur işlab çiqiş qabul 3 kun 3 iş kuni uç dastur nechta kunda tuziladi dastur tuziş muddat",
    "r": [],
    "asos": [
     "nizom:11"
@@ -1227,7 +1249,7 @@ const D = {
    "a": "Beş iş kuni içida. Profilaktika inspektori xulosada körsatilgan kamçiliklarni beş iş kuni içida bartaraf etib, tizim orqali subyektlarga takroran taqdim etadi.",
    "s": [],
    "p": "14",
-   "t": "beş iş kuni tuzatiş takroran rad 5 kun 5 iş kuni beş",
+   "t": "beş iş kuni tuzatiş takroran rad 5 kun 5 iş kuni beş subyekt rad etsa inspektor nima qiladi qayta yuboriş",
    "r": [
     "Profilaktika inspektori"
    ],
@@ -2640,6 +2662,14 @@ const D = {
  ],
  "tarix": [
   {
+   "s": "16.12.2026",
+   "v": "1.3",
+   "n": [
+    "Qidiruv söz oxirlarini (qöşimçalarni) hisobga oladi. Yangi: «Muddat hisoblagiç» (har bosqiçning oxirgi muddati iş kunlari böyiça) va «Trenajyor» (5 ta vaziyatli maşq).",
+    "Javoblar ostida endi asosiy havola sifatida nizom yoki qaror bandi körsatiladi. Qöllanma betlari olib tashlandi: qöllanma faqat tizim oynalari tavsifi va metodik yönaliş manbasi sifatida qoldi."
+   ]
+  },
+  {
    "s": "12.12.2026",
    "v": "1.2",
    "n": [
@@ -3246,6 +3276,22 @@ function fold(h){
  return [n,map];
 }
 function N(s){return fold(s||"")[0];}
+var SFX=["lardan","larning","larini","larga","larda","lari","lar","ning","dagi","dan","ni","ga","da","ka","qa","ki","imiz","ingiz","ing","si","ydi","adi","aman","asiz","amiz","moq","ish","sh","ib","gan","uvchi","masa","sam","sa","di","ma","im","m","i","a"].sort(function(x,y){return y.length-x.length;});
+var STC={};
+var COVG=.6;
+function stem(w){
+ if(STC[w]!==undefined) return STC[w];
+ var r=w;
+ for(var pass=0;pass<3;pass++){
+  var hit=false;
+  for(var i=0;i<SFX.length;i++){
+   var x=SFX[i];
+   if(r.length-x.length>=3 && r.slice(-x.length)===x){ r=r.slice(0,-x.length); hit=true; break; }
+  }
+  if(!hit) break;
+ }
+ STC[w]=r; return r;
+}
 var HJ={};
 function initHJ(){ HJ={}; (D.hujjatlar||[]).forEach(function(h){HJ[h.id]=h;}); }
 function stCls(s){ var x=N(s||""); if(x==="kuchda") return "st-kuchda"; if(x==="kutilmoqda"||x==="mavjud emas"||x==="normativ emas") return "st-kut"; return "st-yoq"; }
@@ -3253,6 +3299,7 @@ function bandNom(h,k){
  if(!k) return "";
  return (/modda/.test(k)||!/^[0-9]/.test(k))? t(k) : (k+t("-band"));
 }
+function srcSpan(p,asos){return ((asos&&asos.length)||!p||p==="-")?"":'<span class="src">'+t("Tizim qöllanmasi asosida")+'</span>';}
 function asosHTML(list){
  if(!list||!list.length) return '<div class="asos"><div class="asos-h">'+t("Huquqiy asos")+
   '</div><div class="asos-y">'+t("Nizomda alohida belgilanmagan \u2014 bu tizim funksiyasi yoki taşkiliy masala.")+'</div></div>';
@@ -3281,12 +3328,16 @@ function hl(s,q){
  }
  return out;
 }
-const TABS=[["sj","Savol-javob"],["kim","Kim nima qiladi"],["vaz","Masʼul rahbarlar"],["toi","Bu şaxs kimga"],["jar","Jarayon va muddatlar"],["oyn","Tizim oynalari"],["atm","Atamalar"],["nrm","Normativ baza"],["jvz","Javobsiz savollar"]];
+const TABS=[["sj","Savol-javob"],["kim","Kim nima qiladi"],["vaz","Masʼul rahbarlar"],["toi","Bu şaxs kimga"],["jar","Jarayon va muddatlar"],["mh","Muddat hisoblagiç"],["tr","Trenajyor"],["oyn","Tizim oynalari"],["atm","Atamalar"],["nrm","Normativ baza"],["jvz","Javobsiz savollar"]];
 
 function renderChrome(){
  document.getElementById("h1").innerHTML=t(D.meta.sarlavha)+"<small>"+t("IIV Akademiyasining Içki işlar organlari faoliyatini uslubiy taʼminlaş markazi")+"</small><div class='stamp'>"+t("Normativ baza holati: ")+E(D.baza.holat_sana)+"</div>";
  document.getElementById("tabs").innerHTML=TABS.map((x,i)=>
-  '<button class="tab'+(i===0?' on':'')+'" data-t="'+x[0]+'">'+t(x[1])+'</button>').join("");
+  '<button class="tab'+(i===0?' on':'')+'" role="tab" data-t="'+x[0]+'">'+t(x[1])+'</button>').join("");
+ (function(){var tb=document.getElementById("tabs"); tb.setAttribute("role","tablist");
+  var sync=function(){tb.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.classList.contains("on")?"true":"false");});};
+  if(window.MutationObserver) new MutationObserver(sync).observe(tb,{attributes:true,attributeFilter:["class"],subtree:true});
+  sync();})();
  rol=rolGet();
  document.getElementById("rols").innerHTML='<button class="chip'+(rol==="#um"?" on":"")+'" data-r="#um">'+t("Umumiy tuşunçalar")+'</button>'+
   D.rollar.map(r=>'<button class="chip'+(rol===r.n?" on":"")+'" data-r="'+E(r.n)+'">'+t(r.n)+'</button>').join("");
@@ -3308,25 +3359,31 @@ function renderChrome(){
   t("Öng yuqoridagi uç nuqta → «Saqlaş va ulaşiş» → «Yorliq yaratiş» (Create shortcut).")+'</li><li>'+
   t("«Alohida oynada oçilsin» katagini belgilang — şunda u alohida dastur kabi işlaydi.")+'</li></ol>'+
   '<p>'+t("Belgisi va nomi fayl içiga joylangan, şuning uçun yorliq öz timsoli bilan çiqadi. Telefonda boş ekranga qöşiş baʼzi qurilmalarda faqat fayl internetdagi manzilga joylaştirilgandan keyin işlaydi.")+'</p>';
- document.getElementById("f1").textContent=T("Manba: ")+D.meta.manba;
+ document.getElementById("f1").textContent=T("Manba: ")+t(D.meta.manba);
  document.getElementById("f2").textContent=T(D.meta.izoh);
 }
 function toks(s){return N(s||"").split(/[^a-z0-9]+/).filter(function(w){return w.length>=3||/^[0-9]+$/.test(w);});}
 var IDX=null;
+var IDXS=null;
 function buildIdx(){
  if(IDX) return IDX;
- IDX=[];
- D.savollar.forEach(function(it){IDX.push(N(it.q+" "+it.t+" "+it.g+" "+it.a+" "+(it.s||[]).join(" ")));});
- D.toifalar.forEach(function(x){IDX.push(N(x.n+" "+x.m+" "+x.v+" "+(x.mk||"")));});
- D.javobsiz.forEach(function(x){IDX.push(N(x.q+" "+x.i+" "+x.y));});
+ IDX=[]; IDXS=[];
+ var add=function(txt){ var n=N(txt); IDX.push(n); var st={}; toks(txt).forEach(function(w){st[stem(w)]=1;}); IDXS.push(st); };
+ D.savollar.forEach(function(it){add(it.q+" "+it.t+" "+it.g+" "+it.a+" "+(it.s||[]).join(" "));});
+ D.toifalar.forEach(function(x){add(x.n+" "+x.m+" "+x.v+" "+(x.mk||""));});
+ D.javobsiz.forEach(function(x){add(x.q+" "+x.i+" "+x.y);});
  return IDX;
 }
+var STOPW={};("nima nim qanday qanaqa qaysi qayer qayerda boladi bol qil qilaman qilinadi qilis mumkin kerak bormi uchun bilan men mening nechta necha neca qachon nega qancha bola boladimi").split(" ").forEach(function(x){STOPW[x]=1;});
 function weights(qt){
  var ix=buildIdx(), n=ix.length, w=[], dfs=[];
  for(var i=0;i<qt.length;i++){
   var df=0;
-  for(var j=0;j<n;j++) if(ix[j].indexOf(qt[i])>=0) df++;
-  w.push(1/(1+4*(df/n)));
+  var qs=stem(qt[i]); for(var j=0;j<n;j++) if(ix[j].indexOf(qt[i])>=0||(qs.length>=3&&IDXS[j][qs])) df++;
+  var wt=1/(1+4*(df/n));
+  if(STOPW[qt[i]]||STOPW[qs]) wt*=.2;
+  else if(df===0) wt*=.35;
+  w.push(wt);
   dfs.push(df);
  }
  w.df=dfs;
@@ -3354,6 +3411,10 @@ function tokScore(qt,hay,hw){
   var w=hw[i];
   if(w.length>=4&&(w.indexOf(qt)===0||qt.indexOf(w)===0)) return .8;
  }
+ var qs=stem(qt);
+ if(qs.length>=3){
+  for(var si=0;si<hw.length;si++){ if(stem(hw[si])===qs) return .85; }
+ }
  if(qt.length>=5){
   var mx=qt.length>=8?2:1;
   for(var k=0;k<hw.length;k++){
@@ -3365,9 +3426,10 @@ function tokScore(qt,hay,hw){
 }
 function scoreIt(qt,qw,title,body){
  var ht=N(title),hb=N(body),wt=toks(title),wb=toks(body);
- var tot=0,max=0,rareN=0,rareHit=0;
+ var tot=0,max=0,rareN=0,rareHit=0,ns=0,nh=0;
  for(var i=0;i<qt.length;i++){
   var s=Math.max(tokScore(qt[i],ht,wt)*1.5,tokScore(qt[i],hb,wb));
+  if(!(STOPW[qt[i]]||STOPW[stem(qt[i])])){ ns++; if(s>0) nh++; }
   tot+=s*qw[i];
   max+=qw[i];
   if(qw[i]>=.85 && (!qw.df || qw.df[i]>0)){ rareN++; if(s>0) rareHit++; }
@@ -3393,7 +3455,7 @@ function qaHTML(it,idx,q){
    it.s.map((x,i)=>'<div class="st"><span class="nn">'+(i+1)+'</span><span>'+hl(x,q)+'</span></div>').join("")+'</div>';
  }
  b+=asosHTML(it.asos);
- b+=(it.p&&it.p!=="-")?'<div><span class="src">'+t("Qöllanma, ")+E(it.p)+t("-bet")+'</span></div>':'<div><span class="src">'+t("Qöllanmada körsatilmagan — manba yuqoridagi hujjat")+'</span></div>';
+ {var sp=srcSpan(it.p,it.asos); if(sp) b+='<div>'+sp+'</div>';}
  return '<div class="qa'+(open?" open":"")+'" id="'+id+'"><button class="qh"><span class="pl">'+(open?"−":"+")+
   '</span><span>'+hl(it.q,q)+'</span></button><div class="qb">'+b+'</div></div>';
 }
@@ -3413,7 +3475,7 @@ function toifaHTML(x,idx,q){
  var bd='<div class="ans">'+t("Mas\u02BCul: ")+"<b>"+t(x.m)+"</b></div>"+
    '<div style="font-size:.93rem">'+t(x.v)+'</div>'+
    (x.mk?'<div class="asos-y" style="margin-top:9px"><b>'+t("Jalb etiladi:")+'</b> '+t(x.mk)+'</div>':"")+
-   asosHTML(x.asos)+'<div><span class="src">'+t("Q\u00f6llanma, ")+E(x.p)+t("-bet")+'</span></div>';
+   asosHTML(x.asos)+(srcSpan(x.p,x.asos)?'<div>'+srcSpan(x.p,x.asos)+'</div>':'');
  return '<div class="qa'+(open?" open":"")+'" id="'+id+'"><button class="qh"><span class="pl">'+(open?"\u2212":"+")+
   '</span><span>'+hl(x.n,q)+'</span></button><div class="qb">'+bd+'</div></div>';
 }
@@ -3440,7 +3502,23 @@ function findAll(qt,r){
  sv.sort(by); tf.sort(by); jz.sort(by); vz.sort(by);
  var best=Math.max(sv.length?sv[0][0]:0, tf.length?tf[0][0]:0, jz.length?jz[0][0]:0, vz.length?vz[0][0]:0);
  var cut=function(arr){return arr.filter(function(p){return p[0]>=best*.55;}).slice(0,12);};
- return {sv:cut(sv),tf:cut(tf),jz:cut(jz),vz:cut(vz).slice(0,6)};
+ var out={sv:cut(sv),tf:cut(tf),jz:cut(jz),vz:cut(vz).slice(0,6)};
+ out.low=false;
+ if(best>0){
+  var tt="",bb="";
+  if(sv.length&&sv[0][0]===best){var a=sv[0][1];tt=a.q+" "+a.t+" "+a.g;bb=a.a+" "+(a.s||[]).join(" ");}
+  else if(tf.length&&tf[0][0]===best){var b=tf[0][1];tt=b.n;bb=b.m+" "+b.v+" "+(b.mk||"");}
+  else if(jz.length&&jz[0][0]===best){var c=jz[0][1];tt=c.q;bb=c.i+" "+c.y;}
+  else if(vz.length){var d=vz[0][1];tt=d.n+" "+d.t+" "+d.g;bb=d.v.map(function(a){return a[0]+" "+a[1];}).join(" ");}
+  var ht=N(tt),hb=N(bb),wt=toks(tt),wb=toks(bb),ns=0,nh=0;
+  for(var i=0;i<qt.length;i++){
+   if(STOPW[qt[i]]||STOPW[stem(qt[i])]) continue;
+   ns++; if(Math.max(tokScore(qt[i],ht,wt),tokScore(qt[i],hb,wb))>0) nh++;
+  }
+  out.low=(ns>0&&nh===0)||(ns>=2&&nh/ns<COVG);
+ }
+ if(out.low){ out.sv=out.sv.slice(0,3); out.tf=out.tf.slice(0,2); out.jz=out.jz.slice(0,2); out.vz=out.vz.slice(0,2); }
+ return out;
 }
 function renderSJ(){
  var q=document.getElementById("q").value.trim();
@@ -3478,7 +3556,10 @@ function renderSJ(){
   return;
  }
  clearJurTimer();
- html='<p class="lead">'+n+t(" ta javob topildi, eng mos keladigani birinçi")+'</p>';
+ if(res.low){
+  html='<div class="flag"><b>'+t("Aniq mos javob topilmadi.")+'</b> '+t("Quyida faqat eng yaqin natijalar körsatilgan. Ularni savolingizga javob deb qabul qilmang: huquqiy asos bandini tekşiring.")+'</div><div id="jnote" style="margin:6px 0 12px;font-size:.86rem"></div>';
+  scheduleJur(q);
+ } else { html='<p class="lead">'+n+t(" ta javob topildi, eng mos keladigani birinçi")+'</p>'; }
  if(sv.length) html+='<h2>'+t("Javoblar")+'</h2>'+sv.map(function(p){return qaHTML(p[1],p[2],q);}).join("");
  if(tf.length) html+='<h2>'+t("Toifa b\u00f6yi\u00e7a mas\u02BCul")+'</h2>'+tf.map(function(p){return toifaHTML(p[1],p[2],q);}).join("");
  if(vz.length) html+='<h2>'+t("Mas\u02BCul rahbarlarning vazifalari")+'</h2>'+vz.map(function(p){return vazAcc(p[1],p[2],q);}).join("");
@@ -3527,7 +3608,7 @@ function renderKim(){
   t("Ijtimoiy profilaktikani bevosita amalga oşiruvçi yetti subyekt. Har bir kartada vazifalar va faoliyatni nazorat qiluvçi organ körsatilgan.")+'</p>'+
   D.rollar.map(r=>'<div class="card"><h3>'+t(r.n)+'</h3><div class="sub">'+t(r.q)+'</div><ul>'+
    r.v.map(v=>'<li>'+t(v)+'</li>').join("")+'</ul><div class="nz"><b>'+t("Nazorat qiladi:")+'</b> '+t(r.nz)+
-   ' · <span class="src">'+t("Qöllanma, ")+E(r.p)+t("-bet")+'</span></div>'+asosHTML(r.asos)+'</div>').join("");
+   (srcSpan(r.p,r.asos)?' · '+srcSpan(r.p,r.asos):'')+'</div>'+asosHTML(r.asos)+'</div>').join("");
 }
 function renderToi(){
  const q=document.getElementById("qt").value.trim();
@@ -3539,7 +3620,7 @@ function renderToi(){
   t(x.g==="sodir"?"Huquqbuzarlik sodir etiş ehtimoli yuqori":"Huquqbuzarlikdan jabrlaniş ehtimoli yuqori")+'</span>'+
   '<div class="tnm">'+hl(x.n,q)+'</div><div class="resp"><div class="who">'+t("Masʼul: ")+t(x.m)+'</div>'+
   '<div class="what">'+t(x.v)+'</div>'+(x.mk?'<div class="mk"><b>'+t("Jalb etiladi:")+'</b> '+t(x.mk)+'</div>':'')+
-  '</div><div><span class="src">'+t("Qöllanma, ")+E(x.p)+t("-bet")+'</span></div>'+asosHTML(x.asos)+'</div>').join("");
+  '</div>'+(srcSpan(x.p,x.asos)?'<div>'+srcSpan(x.p,x.asos)+'</div>':'')+asosHTML(x.asos)+'</div>').join("");
 }
 function renderJar(){
  document.getElementById("jarout").innerHTML=
@@ -3549,17 +3630,17 @@ function renderJar(){
   '<div class="mbox"><div class="big">'+t("5 iş kuni")+'</div><div class="txt">'+t("profilaktika inspektori rad etilgan xulosani tuzatadi")+'</div></div>'+
   '</div><h2>'+t("Jarayon bosqiçlari")+'</h2><div class="tl">'+
   D.jarayon.map(s=>'<div class="step"><div class="kim">'+t(s.b)+t("-bosqiç · ")+t(s.k)+'</div><div class="nima">'+t(s.n)+
-   '</div><span class="mud'+(/\d/.test(s.m)?'':' neutral')+'">'+t(s.m)+'</span> <span class="src">'+t("Qöllanma, ")+E(s.p)+t("-bet")+'</span>'+asosHTML(s.asos)+'</div>').join("")+'</div>';
+   '</div><span class="mud'+(/\d/.test(s.m)?'':' neutral')+'">'+t(s.m)+'</span> '+srcSpan(s.p,s.asos)+asosHTML(s.asos)+'</div>').join("")+'</div>';
 }
 function renderOyn(){
  document.getElementById("oynout").innerHTML='<p class="lead">'+
-  t("Qöllanmaning II bobida tizimning 14 oynasi tavsiflangan. Oynalar bir-biridan oynadagi tugmalar orqali oçiladi.")+'</p>'+
+  t("Tizimning 14 oynasi tavsifi IIV Akademiyasining amaliy qöllanmasi (II bob) asosida keltirilgan. Oynalar bir-biridan oynadagi tugmalar orqali oçiladi.")+'</p>'+
   D.oynalar.map((o,i)=>'<div class="card"><h3>'+(i+1)+". "+t(o.n)+'</h3><p style="font-size:.93rem;margin-top:7px">'+t(o.i)+
-   '</p><div><span class="src">'+t("Qöllanma, ")+E(o.p)+t("-bet")+'</span></div></div>').join("");
+   '</p></div>').join("");
 }
 function renderAtm(){
  document.getElementById("atmout").innerHTML=D.atamalar.map(a=>'<div class="card"><h3>'+t(a.t)+
-  '</h3><p style="font-size:.93rem;margin-top:6px">'+t(a.i)+'</p><div><span class="src">'+t("Qöllanma, ")+E(a.p)+t("-bet")+'</span></div>'+asosHTML(a.asos)+'</div>').join("");
+  '</h3><p style="font-size:.93rem;margin-top:6px">'+t(a.i)+'</p>'+(srcSpan(a.p,a.asos)?'<div>'+srcSpan(a.p,a.asos)+'</div>':'')+asosHTML(a.asos)+'</div>').join("");
 }
 function renderNrm(){
  var q=document.getElementById("qn").value.trim();
@@ -3670,13 +3751,220 @@ function renderJList(){
   E(x.q)+'</span><button data-del="'+i+'" title="Öçiriş">×</button></div>').join(""):
   '<p style="font-size:.88rem;color:var(--mut);padding-top:9px">'+t("Jurnal hozirça böş.")+'</p>';
 }
-function renderAll(){initHJ();renderChrome();renderSJ();renderKim();renderVaz();renderToi();renderJar();renderOyn();renderAtm();renderNrm();renderJvz();}
+
+var MH_FIX=[[1,1],[3,8],[3,21],[5,9],[9,1],[10,1],[12,8]];
+var MH_SPEC=["2026-12-31"];
+var MH_DAYS=["Yakşanba","Düşanba","Seşanba","Çorşanba","Payşanba","Juma","Şanba"];
+function mhP2(n){return (n<10?"0":"")+n;}
+function mhYmd(d){return d.getFullYear()+"-"+mhP2(d.getMonth()+1)+"-"+mhP2(d.getDate());}
+function mhFmt(d){return mhP2(d.getDate())+"."+mhP2(d.getMonth()+1)+"."+d.getFullYear();}
+function mhParse(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function mhDmy(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+"."+m[2]+"."+m[1]:"";}
+function mhIso(s){var m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s||"");if(!m)return "";var y=+m[3],mo=+m[2],d=+m[1];if(y<2000||y>2100||mo<1||mo>12||d<1)return "";var dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return "";return y+"-"+mhP2(mo)+"-"+mhP2(d);}
+function mhInp(attrs,iso){return '<input type="text" class="mhd" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="kk.oo.yyyy" '+attrs+' value="'+E(mhDmy(iso))+'">';}
+function mhExtraGet(){try{return JSON.parse(localStorage.getItem("eprof_hol")||"[]")}catch(e){return []}}
+function mhExtraSet(v){try{localStorage.setItem("eprof_hol",JSON.stringify(v))}catch(e){}}
+var MH_EX=mhExtraGet();
+function mhFixedOn(d){for(var i=0;i<MH_FIX.length;i++){if(d.getMonth()+1===MH_FIX[i][0]&&d.getDate()===MH_FIX[i][1])return true;}return false;}
+function mhRest(d){
+ var w=d.getDay();
+ if(w===0||(w===6&&!MH_ST.sat)) return true;
+ if(MH_SPEC.indexOf(mhYmd(d))>=0||MH_EX.indexOf(mhYmd(d))>=0) return true;
+ if(mhFixedOn(d)) return true;
+ if(w===1){
+  var p=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1); if(mhFixedOn(p)) return true;
+  if(!MH_ST.sat){ var p2=new Date(d.getFullYear(),d.getMonth(),d.getDate()-2); if(mhFixedOn(p2)) return true; }
+ }
+ return false;
+}
+function mhAdd(d,n){var c=new Date(d.getFullYear(),d.getMonth(),d.getDate());while(n>0){c.setDate(c.getDate()+1);if(!mhRest(c))n--;}return c;}
+function mhRow(label,d,note,who){
+ return '<div class="step"><div class="kim">'+t(who)+'</div><div class="nima">'+t(label)+'</div><div class="mh-date">'+mhFmt(d)+'<small>'+t(MH_DAYS[d.getDay()])+'</small></div>'+(note?'<span class="mud">'+t(note)+'</span>':'')+'</div>';
+}
+var MH_ST={conv:"next",sat:false,rounds:[{sent:"",dec:"",dd:""}]};
+function mhDl(d,n){ if(MH_ST.conv==="incl") return mhRest(d)?mhAdd(d,n):mhAdd(d,n-1); return mhAdd(d,n); }
+function mhLast(label,d,note){
+ return '<div class="mh-last"><div class="kim">'+t("Oxirgi muddat")+'</div><div class="nima">'+t(label)+'</div><div class="mh-date">'+mhFmt(d)+'<small>'+t(MH_DAYS[d.getDay()])+'</small></div>'+(note?'<span class="mud">'+t(note)+'</span>':'')+'</div>';
+}
+function mhWarn(x){return '<div class="flag" style="margin:8px 0">'+t(x)+'</div>';}
+function mhRound(r,i,isLast){
+ var h='<div class="card"><h3>'+(i===0?t("1. Xulosa yuborildi"):(i+1)+t("-marta takroran yuborildi"))+'</h3><div class="mh-row"><label>'+t(i===0?"Xulosa tizim orqali yuborilgan sana":"Takroran yuborilgan sana")+''+mhInp('data-mh="sent" data-i="'+i+'"',r.sent)+'</label></div>';
+ var sent=mhParse(r.sent); if(!sent) return h+'</div>';
+ var d1=mhDl(sent,3);
+ h+=mhLast("Subyekt maʼlumotni örganib, qaror (qabul yoki rad) qabul qilişi kerak — 3 iş kuni",d1,"Nizom 10 va 11-band · rad etiş qarori ham şu muddat içida qabul qilinadi");
+ h+='<div class="mh-row"><label>'+t("Subyekt qarori")+'<select data-mh="dec" data-i="'+i+'"><option value=""'+(r.dec===""?" selected":"")+'>'+t("Hali qaror yöq")+'</option><option value="qabul"'+(r.dec==="qabul"?" selected":"")+'>'+t("Qabul qildi")+'</option><option value="rad"'+(r.dec==="rad"?" selected":"")+'>'+t("Rad etdi")+'</option></select></label>';
+ if(r.dec) h+='<label>'+t("Qaror qabul qilingan sana")+''+mhInp('data-mh="dd" data-i="'+i+'"',r.dd)+'</label>';
+ h+='</div>';
+ var dd=r.dec?mhParse(r.dd):null;
+ if(r.dec&&!dd) h+='<p class="lead" style="margin:6px 0">'+t("Keyingi muddatni hisoblaş uçun qaror sanasini kiriting.")+'</p>';
+ if(dd){
+  if(dd<sent) h+=mhWarn("Qaror sanasi xulosa yuborilgan sanadan oldin bölişi mumkin emas.");
+  else {
+   if(dd>d1) h+=mhWarn("Qaror örganiş muddatidan keyin qabul qilingan: muddat "+mhFmt(d1)+" da tugagan.");
+   if(r.dec==="qabul") h+=mhLast("Subyekt ijtimoiy moslaştiriş dasturini tizimda işlab çiqişi kerak — 3 iş kuni",mhDl(dd,3),"Nizom 11-band · qaror sanasidan hisoblandi");
+   else {
+    h+=mhLast("Inspektor kamçiliklarni bartaraf etib, xulosani takroran yuborişi kerak — 5 iş kuni",mhDl(dd,5),"Nizom 13-band · rad etiş sanasidan hisoblandi");
+    if(isLast&&MH_ST.rounds.length<5) h+='<button class="btn" data-mhnext="1">'+t("Takroran yuborilgan sanani kiriting")+'</button>';
+   }
+  }
+ }
+ return h+'</div>';
+}
+function renderMH(){
+ var el=document.getElementById("mhout"); if(!el) return;
+ var h='<p class="lead">'+t("Xulosa yuborilgan sanani kiriting: ilova nizomdagi har bosqiçning OXIRGI muddatini körsatadi. Keyingi bosqiç muddati özingiz kiritgan haqiqiy qaror sanasidan hisoblanadi.")+'</p>';
+ MH_ST.rounds.forEach(function(r,i){ h+=mhRound(r,i,i===MH_ST.rounds.length-1); });
+ h+='<div class="card"><h3>'+t("Sozlamalar")+'</h3>'+
+ '<div class="mh-row"><label>'+t("Sanaş usuli")+'<select id="mhc"><option value="next"'+(MH_ST.conv==="next"?" selected":"")+'>'+t("Keyingi iş kunidan (standart)")+'</option><option value="incl"'+(MH_ST.conv==="incl"?" selected":"")+'>'+t("Boşlanğiç kun ham sanaladi")+'</option></select></label>'+
+ '<label>'+t("Şanba kuni")+'<select id="mhs"><option value="0"'+(MH_ST.sat?"":" selected")+'>'+t("Dam oliş kuni (standart)")+'</option><option value="1"'+(MH_ST.sat?" selected":"")+'>'+t("Iş kuni deb sanaladi")+'</option></select></label>'+
+ '<button class="btn sec" data-mhreset="1" style="margin-top:0">'+t("Tozalaş")+'</button></div>'+
+ '<p style="font-size:.88rem;color:var(--mut);margin:12px 0 6px"><b>'+t("Qöşimça dam oliş kunlari")+'.</b> '+t("Hayit va Prezident farmoni bilan köçirilgan kunlarni özingiz qöşing. Ular faqat şu qurilmada saqlanadi.")+'</p>'+
+ '<div class="mh-row"><label>'+t("Sana")+''+mhInp('id="mhx"',"")+'</label><button class="btn" id="mhadd" style="margin-top:0">'+t("Qöşiş")+'</button></div>'+
+ '<div class="jlist" id="mhlist"></div>'+
+ '<div class="warn">'+t("Hisob taxminiy. Avtomatik hisobga olinadi: şanba, yakşanba, yilning sobit bayramlari (1-yanvar, 8-mart, 21-mart, 9-may, 1-sentabr, 1-oktabr, 8-dekabr; Mehnat kodeksining 208-moddasiga köra bayram yakşanbaga töğri kelsa, keyingi düşanba, şanbaga töğri kelsa esa besh kunlik ish haftasi uçun keyingi düşanba dam oliş kuni böladi) va 31.12.2026. Hayit kunlari va 2027-yil uçun köçirişlar hali tasdiqlanmagan bölgani uçun siz qöşişingiz kerak. Standart usulda muddat xulosa yuborilgan (qaror qabul qilingan) kundan keyingi birinçi iş kunidan sanaladi. Nizom bu tartibni alohida yozmagan, Akademiya boşqaça sanasa, usulni özgartiring.")+'</div></div>';
+ el.innerHTML=h; renderMHList();
+}
+function renderMHList(){
+ var el=document.getElementById("mhlist"); if(!el) return;
+ el.innerHTML=MH_EX.length?MH_EX.slice().sort().map(function(x){return '<div class="jitem"><span class="dt">'+E(mhDmy(x))+'</span><span style="flex:1"></span><button data-mhdel="'+E(x)+'" title="'+t("Öçiriş")+'">×</button></div>';}).join(""):"";
+}
+document.addEventListener("change",function(e){
+ var tg=e.target;
+ if(tg.id==="mhc"){ MH_ST.conv=tg.value; renderMH(); return; }
+ if(tg.id==="mhs"){ MH_ST.sat=(tg.value==="1"); renderMH(); return; }
+ if(tg.classList&&tg.classList.contains("mhd")){
+  if(tg.dataset.mh){ var v0=tg.value.trim(); if(v0===""){ mhCommit(tg,""); } else if(!mhIso(v0)){ tg.classList.add("bad"); } }
+  return;
+ }
+ if(tg.dataset&&tg.dataset.mh){
+  mhCommit(tg,tg.value);
+ }
+});
+function mhCommit(tg,val){
+ {
+  var i=+tg.dataset.i, r=MH_ST.rounds[i]; if(!r) return;
+  var f=tg.dataset.mh;
+  r[f]=val;
+  if(f==="sent"||f==="dec"||f==="dd") MH_ST.rounds.length=i+1;
+  if(f==="dec"&&!val) r.dd="";
+  renderMH();
+ }
+}
+document.addEventListener("input",function(e){
+ var tg=e.target; if(!tg.classList||!tg.classList.contains("mhd")) return;
+ var d=tg.value.replace(/\D/g,"").slice(0,8), o=d.slice(0,2)+(d.length>2?"."+d.slice(2,4):"")+(d.length>4?"."+d.slice(4):"");
+ if(tg.value!==o) tg.value=o;
+ tg.classList.remove("bad");
+ if(o.length===10){ var iso=mhIso(o); if(!iso){ tg.classList.add("bad"); return; } if(tg.dataset.mh) mhCommit(tg,iso); }
+});
+document.addEventListener("click",function(e){
+ var tg=e.target;
+ if(tg.id==="mhadd"){ var v=mhIso(document.getElementById("mhx").value); if(!v){document.getElementById("mhx").classList.add("bad");return;} if(MH_EX.indexOf(v)<0){ MH_EX.push(v); mhExtraSet(MH_EX); renderMH(); } return; }
+ var dl=tg.closest&&tg.closest("[data-mhdel]");
+ if(dl){ MH_EX=MH_EX.filter(function(x){return x!==dl.dataset.mhdel;}); mhExtraSet(MH_EX); renderMH(); return; }
+ if(tg.dataset&&tg.dataset.mhnext){ MH_ST.rounds.push({sent:"",dec:"",dd:""}); renderMH(); return; }
+ if(tg.dataset&&tg.dataset.mhreset){ MH_ST={conv:MH_ST.conv,sat:MH_ST.sat,rounds:[{sent:"",dec:"",dd:""}]}; renderMH(); }
+});
+
+var TR=[
+{n:"Xulosam rad etildi",k:"Profilaktika inspektori",sit:"Siz ijtimoiy profilaktika obyekti böyiça xulosa tayyorlab, tizim orqali subyektga yubordingiz. Subyekt xulosani rad etdi.",
+ st:[
+ {q:"Rad etilgan xulosa tizimda qanday qaytadi?",o:["Subyekt xulosani tizimdan öçirib tashlaydi","Subyekt kamçiliklarni xulosada körsatib, hujjatlarni tizim orqali sizga qaytaradi","Subyekt kamçiliklarni faqat telefon orqali aytadi"],c:1,iz:"Rad etganda subyekt aniqlangan kamçiliklarni xulosada körsatadi va hujjatlarni tizim orqali profilaktika inspektoriga qaytaradi.",asos:["nizom:11","nizom:12"],p:"13"},
+ {q:"Nizomga köra rad etişning qaysi asoslari bor?",o:["Xulosa taqdim etilmagan yoki unda birlamçi maʼlumotlar aks ettirilmagan","Subyektda şu hafta vaqt yöqligi","Xulosa özbek tilida yozilmagani"],c:0,iz:"Ikki asos: xulosa taqdim etilmagan yoki xulosada 5-bandda talab qilingan maʼlumotlar aks ettirilmagan.",asos:["nizom:12"],p:"13"},
+ {q:"Kamçiliklarni bartaraf etiş uçun sizga qança muddat beriladi?",o:["3 iş kuni","10 kalendar kuni","5 iş kuni"],c:2,iz:"Inspektor kamçiliklarni 5 iş kuni içida bartaraf etib, tizim orqali takroran taqdim etadi. Aniq sanani «Muddat hisoblagiç» tabida hisoblang.",asos:["nizom:13"],p:"14"},
+ {q:"Tuzatilgan xulosada qaysi maʼlumotlar bölişi şart?",o:["Uç guruh: profilaktik suhbatlar; şaxsning turmuş tarzi va obyektlari; davlat organlaridan olingan maʼlumotlar","Faqat ötkazilgan profilaktik suhbatlar","Faqat davlat organlaridan olingan maʼlumotlar"],c:0,iz:"Şu uçtasidan birortasi bölmasa, xulosa birlamçi maʼlumotlar aks ettirilmagan deb rad etilişi mumkin.",asos:["nizom:5","nizom:12"],p:"12, 13"}
+ ]},
+{n:"Şaxs holati özgardi",k:"Profilaktika inspektori",sit:"Ijtimoiy moslaştiriş dasturi ijro etilayotgan şaxsning hayotida özgariş yuz berdi. Har bir holatda dasturga nima böladi?",
+ st:[
+ {q:"Şaxs vafot etdi (yoki ozodlikdan mahrum etildi, yoki doimiy yaşaş uçun xorijga köçib ketdi). Dasturga nima böladi?",o:["Dastur avtomatik davom etaveradi","Dasturni tugatiş haqida mahalla profilaktika inspektori bilan birgalikda qöşma xulosa tuziladi","Dastur jim yopiladi, xulosa kerak emas"],c:1,iz:"Uç holat: vafot etiş, ozodlikdan mahrum etiliş, doimiy yaşaş uçun xorijiy davlatga köçib ketiş.",asos:["nizom:25"],p:"22"},
+ {q:"Şaxs uzoq muddatga xorijga ketdi.",o:["Dastur vaqtinça töxtatiladi, qaytganidan söng tiklanadi","Dastur darhol tugatiladi","Dastur boşqa şaxsga ötkaziladi"],c:0,iz:"Qaytganidan söng dastur holatdan kelib çiqib yakunlanişi yoki davom ettirilişi mumkin.",asos:["nizom:26"],p:"22"},
+ {q:"Şaxs respublikaning boşqa hududiga köçib ketdi.",o:["Tadbirlarni faqat eski mahalla davom ettirişi şart","Tadbirlar borgan joyidagi subyektlar tomonidan davom ettirilişi mumkin","Tadbirlar şu zahotiyoq bekor qilinadi"],c:1,iz:"Bu doimiy va vaqtinça yaşaş uçun köçişga ham tegişli.",asos:["nizom:28"],p:"22"},
+ {q:"Dastur odatda qaysi hujjat asosida yakunlanadi?",o:["Mahalla raisining öğzaki buyruği","Dastur muddati tugaşi bilan avtomatik","Qöşma xulosa asosida"],c:2,iz:"Inspektorning özi amalga oşirgan dasturi mahalla raisi bilan birgalikda tuziladigan qöşma xulosa asosida yakunlanadi.",asos:["nizom:24","nizom:27"],p:"22"}
+ ]},
+{n:"Zöravonlikka uçragan ayol",k:"Xotin-qizlar faoli",sit:"Xonadonga borganingizda ayol muntazam tazyiq va zöravonlikka uçrab kelayotgani aniqlandi.",
+ st:[
+ {q:"Xotin-qizlar faoli himoya orderini özi bera oladimi?",o:["Ha, özi beradi","Yöq: zarur hollarda himoya orderi beriş böyiça profilaktika inspektoriga taklif kiritadi","Yöq, buni faqat mahalla raisi beradi"],c:1,iz:"Faol himoya orderini özi bermaydi, taklif kiritadi.",asos:["nizom:17"],p:"18"},
+ {q:"Bu toifadagi ayol bilan faol qanday işlaydi?",o:["Xonadoniga borib turmuş tarzi, xulq-atvori va oilaviy şaroitini örganadi, aniqlangan muammolarni bartaraf etiş çoralarini köradi","Faqat telefon orqali sörab qöyadi","Faqat arizani inspektorga yuboradi, özi örganmaydi"],c:0,iz:"Toifa: muntazam tazyiq va zöravonlikka uçrab kelayotgan xotin-qizlar.",asos:["nizom:3","nizom:7","nizom:17"],p:"6, 8, 11, 18"},
+ {q:"Zöravonlikka uçragan ayol öquvçi bölsa, kim qöşimça jalb qilinadi?",o:["Mehnat organi xodimi","Soliq inspektori","Maktab direktori va psixolog"],c:2,iz:"Kömaklaşuvçi: maktab direktori va psixolog (öquvçilar bölsa).",asos:["nizom:7"],p:"8"},
+ {q:"Himoya orderlari töğrisidagi maʼlumotlarni tizimning qaysi oynasida körasiz?",o:["«Himoya orderlari» oynasi","«Nizoli oilalar» oynasi","«Analitika» oynasi"],c:0,iz:"Oynada tazyiq va zöravonlikdan jabrlangan şaxslar va ularga berilgan himoya orderlari töğrisidagi maʼlumotlar bor.",asos:["nizom:17"],p:"29"}
+ ]},
+{n:"Nizoli oila",k:"Xotin-qizlar faoli",sit:"Mahallada ajrim yoqasiga kelib qolgan oila aniqlandi. Inspektor xulosani tizim orqali sizga yubordi.",
+ st:[
+ {q:"Bu toifa (ajrim yoqasiga kelib qolgan va nizoli oilalar) kimga biriktiriladi?",o:["Xotin-qizlar faoli","Soliq inspektori","Yoşlar yetakçisi"],c:0,iz:"Biriktiriş toifaga qarab amalga oşiriladi.",asos:["nizom:7"],p:"6, 11, 18"},
+ {q:"Yuborilgan maʼlumotni örganib çiqiş uçun muddat qança?",o:["3 iş kuni","5 iş kuni","1 oy"],c:0,iz:"Subyektlar inspektor yuborgan maʼlumotlarni uç iş kuni içida örganib çiqadi.",asos:["nizom:10"],p:"12"},
+ {q:"Tadbirlarni amalga oşiriş haqida qaror qabul qilsangiz, dasturni qança muddatda işlab çiqasiz?",o:["5 iş kuni","7 iş kuni","3 iş kuni"],c:2,iz:"Qabul qilgan subyekt uç iş kuni içida tizim orqali dasturni işlab çiqadi.",asos:["nizom:11"],p:"13"},
+ {q:"Dastur ijrosi böyiça kiritilgan maʼlumotning haqqoniyligi uçun kim javobgar?",o:["Mahalla raisi","Maʼlumotni kiritgan şaxsning özi","Tizim administratori"],c:1,iz:"Kiritilgan maʼlumotlarning haqqoniyligi uçun ularni kiritgan şaxs şaxsan javobgar hisoblanadi.",asos:["nizom:15","nizom:32"],p:"15"}
+ ]},
+{n:"Qaramlikka duçar yoş",k:"Profilaktika inspektori va yoşlar yetakçisi",sit:"Spirtli içimlikka qaram bölib qolgan yosh yigit aniqlandi.",
+ st:[
+ {q:"Bitta şaxs bir vaqtda ikki subyektga biriktirilişi mumkinmi?",o:["Ha: biriktiriş toifaga qarab amalga oşiriladi, bir şaxsda bir neça toifa belgisi bölişi mumkin","Yöq, har bir şaxs faqat bitta subyektga biriktiriladi","Faqat mahalla raisi ruxsat bersa"],c:0,iz:"Masalan moddalarga qaram yoş ham profilaktika inspektori, ham yoşlar yetakçisi röyxatida körsatilgan.",asos:["nizom:7"],p:"10, 11"},
+ {q:"Bunday holatda ustuvorlikni (qaysi subyekt asosiy) belgilaş tartibi qöllanmada körsatilganmi?",o:["Ha, doim profilaktika inspektori asosiy hisoblanadi","Yöq, qöllanmada bu tartib alohida yozilmagan","Ha, doim yoşlar yetakçisi asosiy hisoblanadi"],c:1,iz:"Bu — qöllanma ochiq qoldirgan masala. Taxmin qilmang: rasmiy tuşuntiriş sörang va savolni «Javobsiz savollar» bölimidagi jurnalga yozib qöying.",asos:[],p:"-"},
+ {q:"Qaram şaxs bilan profilaktika inspektori nima qiladi?",o:["Hech qanday çora körmay, faqat röyxatga oladi","Turmuş tarzi va oilaviy şaroitini örganadi, yakka tartibda profilaktik suhbat ötkazadi, tibbiy körikdan ötkaziş va reabilitatsiya çoralarini köradi","Faqat hokim yordamçisiga yönaltiradi"],c:1,iz:"Toifa: spirtli içimlik, giyohvandlik vositalari va boşqa moddalarga qaram bölib qolgan şaxslar.",asos:["nizom:3","nizom:7","nizom:17"],p:"6, 10, 15"},
+ {q:"Bu toifada inspektorga qaysi kömaklaşuvçi jalb qilinadi?",o:["Maktab direktori","Soliq inspektori","Tibbiyot xodimi"],c:2,iz:"Kömaklaşuvçi: tibbiyot xodimi.",asos:["nizom:7"],p:"10"}
+ ]}
+];
+var trS=null;
+function trGet(){try{return JSON.parse(localStorage.getItem("eprof_tr")||"{}")}catch(e){return {}}}
+function trSet(v){try{localStorage.setItem("eprof_tr",JSON.stringify(v))}catch(e){}}
+function renderTR(){
+ var el=document.getElementById("trout"); if(!el) return;
+ var best=trGet();
+ if(!trS){
+  el.innerHTML='<p class="lead">'+t("Nizom bandlariga asoslangan vaziyatli maşqlar. Har qadamda variant tanlaysiz, söng töğri javob, izoh va huquqiy asos körsatiladi. Stsenariylar tartibni mustahkamlaş uçun; ular rasmiy hujjat emas.")+'</p>'+
+  TR.map(function(x,i){
+   var b=best[i]!==undefined?'<span class="mud">'+t("Eng yaxşi natija: ")+best[i]+" / "+x.st.length+'</span>':"";
+   return '<div class="card"><div class="sub">'+t(x.k)+'</div><h3>'+t(x.n)+'</h3><p style="font-size:.92rem;margin:6px 0 4px">'+t(x.sit)+'</p>'+b+
+    '<div><button class="btn" data-trs="'+i+'">'+t("Boşlaş")+'</button></div></div>';
+  }).join("");
+  return;
+ }
+ var sc=TR[trS.i], n=sc.st.length;
+ if(trS.step>=n){
+  var wrong=trS.ans.map(function(a,k){return [a,k];}).filter(function(z){return z[0]!==sc.st[z[1]].c;});
+  el.innerHTML='<div class="card"><div class="sub">'+t(sc.n)+'</div><div class="tr-res">'+trS.score+' / '+n+'</div><p style="margin:6px 0">'+
+   t(wrong.length?"Xato qilgan qadamlaringiz töğri javob bilan:":"Barça qadamlar töğri. Mukammal!")+'</p>'+
+   wrong.map(function(z){var st=sc.st[z[1]];return '<div class="flag"><b>'+t(st.q)+'</b><br>'+t(st.o[st.c])+(srcSpan(st.p,st.asos)?' '+srcSpan(st.p,st.asos):"")+'</div>';}).join("")+
+   '<button class="btn" data-trs="'+trS.i+'">'+t("Qayta boşlaş")+'</button><button class="btn sec" data-trx="1">'+t("Stsenariylar röyxati")+'</button></div>';
+  return;
+ }
+ var st=sc.st[trS.step], done=trS.sel!==null;
+ el.innerHTML='<div class="card"><div class="sub">'+t(sc.n)+' · '+t(sc.k)+'</div><div class="tr-bar"><i style="width:'+Math.round(trS.step/n*100)+'%"></i></div>'+
+  (trS.step===0?'<p class="lead" style="margin-bottom:10px">'+t(sc.sit)+'</p>':"")+
+  '<h3>'+(trS.step+1)+'/'+n+'. '+t(st.q)+'</h3>'+
+  st.o.map(function(o,k){
+   var cls="tr-opt"+(done?(k===st.c?" ok":(k===trS.sel?" bad":"")):"");
+   return '<button class="'+cls+'" data-tro="'+k+'"'+(done?" disabled":"")+'>'+t(o)+'</button>';
+  }).join("")+
+  (done?'<div class="'+(trS.sel===st.c?'asos':'flag')+'" style="margin-top:12px"><b>'+t(trS.sel===st.c?"Töğri.":"Notöğri.")+'</b> '+t(st.iz)+'</div>'+asosHTML(st.asos)+
+   (srcSpan(st.p,st.asos)?'<div>'+srcSpan(st.p,st.asos)+'</div>':'')+
+   '<button class="btn" data-trn="1">'+t(trS.step+1<n?"Keyingi qadam":"Natijani köriş")+'</button>':'')+
+  '<div style="margin-top:12px"><button class="btn sec" data-trx="1" style="margin-left:0">'+t("Çiqiş")+'</button></div></div>';
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-trs],[data-tro],[data-trn],[data-trx]"); if(!b) return;
+ if(b.dataset.trs!==undefined){ trS={i:+b.dataset.trs,step:0,sel:null,score:0,ans:[]}; renderTR(); window.scrollTo(0,0); return; }
+ if(b.dataset.trx!==undefined){ trS=null; renderTR(); return; }
+ if(!trS) return;
+ var sc=TR[trS.i];
+ if(b.dataset.tro!==undefined && trS.sel===null){
+  trS.sel=+b.dataset.tro; trS.ans[trS.step]=trS.sel;
+  if(trS.sel===sc.st[trS.step].c) trS.score++;
+  renderTR(); return;
+ }
+ if(b.dataset.trn!==undefined && trS.sel!==null){
+  trS.step++; trS.sel=null;
+  if(trS.step>=sc.st.length){ var bs=trGet(); if(bs[trS.i]===undefined||trS.score>bs[trS.i]){ bs[trS.i]=trS.score; trSet(bs); } }
+  renderTR(); window.scrollTo(0,0);
+ }
+});
+
+function renderAll(){initHJ();renderChrome();renderSJ();renderKim();renderVaz();renderToi();renderJar();renderMH();renderTR();renderOyn();renderAtm();renderNrm();renderJvz();}
 
 document.addEventListener("click",e=>{
  const gt=e.target.closest("[data-goto]");
  if(gt){goTab(gt.dataset.goto);try{history.replaceState(null,"","#"+gt.dataset.goto)}catch(x){}window.scrollTo(0,0);return;}
  const tb=e.target.closest(".tab");
- if(tb){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));tb.classList.add("on");
+ if(tb){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));tb.classList.add("on");try{tb.scrollIntoView({inline:"center",block:"nearest"});}catch(e){}
   document.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));
   document.getElementById("p-"+tb.dataset.t).classList.add("on");try{history.replaceState(null,"","#"+tb.dataset.t)}catch(e){}window.scrollTo(0,0);return;}
  const ch=e.target.closest(".chip");
