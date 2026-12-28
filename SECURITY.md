@@ -17,5 +17,5 @@ currently being supported with security updates.
 Agar ilova işlaşi bilan boğliq muammollar yoki takliflar bölsa   
 https://t.me/Smart_worker_DTI (Iskandarov Doniyor Taxirovich) 
 murojaat qilişingiz mumkin. 
-Sizga 5 iş kuni içida sizga javob beriladi.
+Sizga 5 iş kuni içida javob beriladi.
 
