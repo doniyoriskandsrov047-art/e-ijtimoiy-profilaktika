@@ -14,8 +14,8 @@ currently being supported with security updates.
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
-https://t.me/Smart_worker_DTI
+Agar ilova işlaşi bilan boğliq muammollar yoki takliflar bölsa   
+https://t.me/Smart_worker_DTI (Iskandarov Doniyor Taxirovich) murojaat qilishingiz mumkin. 5 ish kuni ichida sizga javob beriladi.
 
 Tell them where to go, how often they can expect to get an update on a
 reported vulnerability, what to expect if the vulnerability is accepted or
